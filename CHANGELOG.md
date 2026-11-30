@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- Study minutes, weekly session counts and the "against the script" section use your local date, so work after midnight counts on the right day.
+- Repeating calendar events block time on every date they repeat. Daily and weekly repeats are expanded, skipped dates and moved single classes are respected, events with a length instead of an end time are read, and cancelled or "free" events no longer count as busy. Monthly and yearly repeats still count only their first date.
+- A list of exams or subjects with one bad item is refused whole, so nothing in it is saved.
+- Impossible dates such as 2026-02-31 are refused instead of moving to March.
+- A file that times out or crashes the worker three times is left alone, so it no longer slows every `ingest`. A changed file is tried again.
+
 ## [1.0.0-beta.1] - 2026-11-30
 
 First public beta (decision D50), published to PyPI and as a GitHub pre-release.
