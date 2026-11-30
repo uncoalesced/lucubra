@@ -27,6 +27,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - The README and the tester guide no longer list features as missing that are in this build.
 - New setup guide in `docs/getting-started.md`: seven steps, each with a check, plus a ready-made prompt for setting Lucubra up with an AI coding agent. The tester guide and troubleshooting follow it.
+- `scripts/smoke_install.py --full` runs a whole study journey against an installed build (index a note and a PDF, search, read, onboard, plan, practise, run a session), and the release workflow now runs it on clean Windows and macOS installs. `TESTING.md` has a prompt for letting an AI agent run a test pass front to back.
 - App pages no longer include an `env` block with a placeholder `LUCUBRA_PYTHON` path in their config examples. A normal `uv tool install` doesn't need one.
 
 ## [1.0.0-beta.1] - 2026-11-27
