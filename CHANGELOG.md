@@ -21,10 +21,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The calendar address check matches the one used for downloads, so look-alike hosts such as `localhost.example.com` are refused.
 - The readable-font view of the companion page is no longer cut off at the end.
 - `lucubra_export` is blocked in read-only mode, like the other tools that write.
+- A `LUCUBRA_PYTHON` that points at a file that doesn't exist is ignored, so a placeholder path copied from an example no longer stops PDFs and Office files from being read.
 
 ### Changed
 
 - The README and the tester guide no longer list features as missing that are in this build.
+- New setup guide in `docs/getting-started.md`: seven steps, each with a check, plus a ready-made prompt for setting Lucubra up with an AI coding agent. The tester guide and troubleshooting follow it.
+- App pages no longer include an `env` block with a placeholder `LUCUBRA_PYTHON` path in their config examples. A normal `uv tool install` doesn't need one.
 
 ## [1.0.0-beta.1] - 2026-11-27
 
