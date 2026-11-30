@@ -592,7 +592,11 @@ fn against_script(state: &State, session: &Value, out: &mut String) {
     let (Some(plan), Some(started)) = (plan, text(session, "started_ts")) else {
         return;
     };
-    let day = started.get(..10).unwrap_or_default();
+    // Plan block dates are local; the session stamp is UTC.
+    let Some(day) = crate::planner::local_day_of(&started).map(crate::planner::iso_from_days)
+    else {
+        return;
+    };
     let mut planned: BTreeMap<String, u32> = BTreeMap::new();
     for t in timed_blocks(plan).into_iter().filter(|t| t.date == day) {
         let key = format!(

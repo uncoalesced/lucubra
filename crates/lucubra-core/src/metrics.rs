@@ -12,7 +12,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use serde_json::{Value, json};
 
-use crate::planner::{PlannerConfig, days_from_iso, iso_from_days, learned_capacity, unit_mastery};
+use crate::planner::{
+    PlannerConfig, days_from_iso, iso_from_days, learned_capacity, local_day_of, unit_mastery,
+};
 use crate::replay::Replay;
 use crate::state::{State, col};
 
@@ -36,8 +38,9 @@ fn text<'a>(v: &'a Value, key: &str) -> Option<&'a str> {
     v.get(key).and_then(Value::as_str).filter(|s| !s.is_empty())
 }
 
+/// Event stamps are UTC; plans and "today" are local, so bucket by local day.
 fn ts_day(ts: &str) -> Option<i64> {
-    ts.get(..10).and_then(days_from_iso)
+    local_day_of(ts)
 }
 
 /// Monday of the ISO week holding `day` (day 0, 1970-01-01, was a Thursday).

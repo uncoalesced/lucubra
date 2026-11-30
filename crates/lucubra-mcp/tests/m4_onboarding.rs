@@ -334,6 +334,64 @@ async fn s34_exam_dates_are_asked_when_no_timetable_exists() {
 }
 
 #[tokio::test]
+async fn a_bad_exam_or_subject_stores_none_of_the_batch() {
+    let (root, _data, ws) = workspace(STUDY);
+    let s = server(ws, "claude-ai").await;
+    let answer =
+        |field: &str, value: Value| json!({"action": "answer", "field": field, "value": value});
+    let (err, env) = call(
+        &s,
+        "lucubra_profile",
+        answer(
+            "exams",
+            json!([{"id": "stat-final", "subject": "statistics", "date": "2026-12-10"}]),
+        ),
+    )
+    .await;
+    assert!(!err, "{env}");
+    let writes = |root: &Path| {
+        events(root)
+            .iter()
+            .filter(|e| {
+                matches!(
+                    e["type"].as_str(),
+                    Some("exam.set" | "exam.removed" | "subject.created" | "subject.prerequisite")
+                )
+            })
+            .count()
+    };
+    let before = writes(root.path());
+    // The removal is valid, the second date is impossible: nothing may be stored.
+    let (err, env) = call(
+        &s,
+        "lucubra_profile",
+        answer(
+            "exams",
+            json!([
+                {"id": "stat-final", "remove": true},
+                {"id": "tax-final", "subject": "income-tax", "date": "2026-02-31"}
+            ]),
+        ),
+    )
+    .await;
+    assert!(err, "impossible date accepted: {env}");
+    let (err, env) = call(
+        &s,
+        "lucubra_profile",
+        answer(
+            "subjects",
+            json!([
+                {"slug": "statistics", "requires": ["income-tax"]},
+                {"slug": "Bad Slug"}
+            ]),
+        ),
+    )
+    .await;
+    assert!(err, "bad slug accepted: {env}");
+    assert_eq!(writes(root.path()), before, "a refused batch wrote events");
+}
+
+#[tokio::test]
 async fn moves_apply_after_approval_and_undo_restores() {
     let (root, _d, ws) = workspace(STUDY);
     let original = fs::read(root.path().join("Statistics/STAT201 week1.md")).unwrap();

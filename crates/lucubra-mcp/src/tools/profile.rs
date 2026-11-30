@@ -190,6 +190,8 @@ fn validate_and_apply_field(
                     "subjects must be an array of slugs or {slug, title} objects",
                 ));
             };
+            // Check every item before writing any, so a bad item stores nothing.
+            let mut writes: Vec<(&str, Value)> = Vec::new();
             let mut slugs = Vec::new();
             for (idx, item) in arr.iter().enumerate() {
                 let (slug, title) = if let Some(s) = item.as_str() {
@@ -245,16 +247,17 @@ fn validate_and_apply_field(
                         requires.push(p.to_owned());
                     }
                 }
-                ctx.ws.append("subject.created", payload).map_err(ws_err)?;
+                writes.push(("subject.created", payload));
                 for p in requires {
-                    ctx.ws
-                        .append(
-                            "subject.prerequisite",
-                            json!({ "subject": slug, "requires": p }),
-                        )
-                        .map_err(ws_err)?;
+                    writes.push((
+                        "subject.prerequisite",
+                        json!({ "subject": slug, "requires": p }),
+                    ));
                 }
                 slugs.push(slug.to_owned());
+            }
+            for (kind, payload) in writes {
+                ctx.ws.append(kind, payload).map_err(ws_err)?;
             }
             ctx.ws
                 .append("profile.set", json!({ "subjects": slugs }))
@@ -267,6 +270,8 @@ fn validate_and_apply_field(
                     "exams must be an array of {id, subject, date, title?, remove?} objects",
                 ));
             };
+            // Check every item before writing any, so a bad item stores nothing.
+            let mut writes: Vec<(&str, Value)> = Vec::new();
             let mut ids = Vec::new();
             for (idx, item) in arr.iter().enumerate() {
                 let Some(obj) = item.as_object() else {
@@ -287,9 +292,7 @@ fn validate_and_apply_field(
                         )
                     })?;
                 if obj.get("remove").and_then(Value::as_bool) == Some(true) {
-                    ctx.ws
-                        .append("exam.removed", json!({ "id": id }))
-                        .map_err(ws_err)?;
+                    writes.push(("exam.removed", json!({ "id": id })));
                     continue;
                 }
                 let mut payload = Value::Object(obj.clone());
@@ -309,8 +312,11 @@ fn validate_and_apply_field(
                     ));
                 }
                 payload["id"] = Value::String(id.to_owned());
-                ctx.ws.append("exam.set", payload).map_err(ws_err)?;
+                writes.push(("exam.set", payload));
                 ids.push(id.to_owned());
+            }
+            for (kind, payload) in writes {
+                ctx.ws.append(kind, payload).map_err(ws_err)?;
             }
             ctx.ws
                 .append("profile.set", json!({ "exams": ids }))

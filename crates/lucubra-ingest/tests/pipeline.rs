@@ -169,3 +169,31 @@ fn pipeline_retries_transient_failures() {
         Outcome::Extracted { .. }
     ));
 }
+
+#[test]
+fn pipeline_stops_retrying_a_file_that_always_times_out() {
+    let root = tempfile::tempdir().unwrap();
+    let data = tempfile::tempdir().unwrap();
+    let ws = Workspace::init(root.path(), data.path()).unwrap();
+    write(
+        root.path(),
+        "inbox/huge.md",
+        b"# Huge\nToo slow every time.\n",
+    );
+    let hash = scan(&ws).unwrap().hashed[0].hash.clone();
+    // Three ingests in a row hit the timeout (or crashed the worker).
+    for code in ["timeout", "worker_crashed", "timeout"] {
+        ws.append(
+            "file.failed",
+            serde_json::json!({"hash": hash, "path": "inbox/huge.md", "format": "markdown",
+                "outcome": "failed", "code": code, "detail": "slow"}),
+        )
+        .unwrap();
+    }
+    let report = extract_pending(&ws, None).unwrap();
+    assert_eq!(report.held, 1, "a file that always fails must be held");
+    assert!(
+        report.processed.is_empty(),
+        "held files are not tried again"
+    );
+}
