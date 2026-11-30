@@ -153,7 +153,7 @@ jobs:
           bin="$(uv tool dir --bin)"
           if command -v cygpath >/dev/null 2>&1; then bin="$(cygpath -u "$bin")"; fi
           export PATH="$bin:$PATH"
-          uv run --no-project --python 3.11 python scripts/smoke_install.py --expect-version "$VERSION"
+          uv run --no-project --python 3.11 python scripts/smoke_install.py --expect-version "$VERSION" --full
 
   sdist:
     needs: check
