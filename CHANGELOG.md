@@ -6,6 +6,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- A plan date sent by the assistant can no longer write a file outside the workspace. Plan dates must be exactly `YYYY-MM-DD`, and generated files are only written to their known locations.
+- Blender and ODA File Converter no longer time out on every file. Lucubra now reads their output while they run.
+- Files that failed with a timeout or a worker crash are retried on the next `ingest` instead of staying failed.
+- The Python worker no longer stops on text with broken characters, which some older DXF drawings contain.
+- Study days with more than six hours of blocks start earlier, so every block ends before midnight in the study script and the calendar file.
+- The planner uses your `block_minutes` and `break_minutes` preferences.
+- After `lucubra_orient` closes an idle session, you can start a new one in the same conversation.
+- A batch of practice items with one bad item is now refused whole, so a retry cannot store items twice. Exam dates must be `YYYY-MM-DD`.
+- "Today" is your local date, not the UTC date, for plans, check-ins, mock tests and closing a term.
+- Long PDFs keep their text: the table search stops after 45 seconds.
+- The calendar address check matches the one used for downloads, so look-alike hosts such as `localhost.example.com` are refused.
+- The readable-font view of the companion page is no longer cut off at the end.
+- `lucubra_export` is blocked in read-only mode, like the other tools that write.
+
+### Changed
+
+- The README and the tester guide no longer list features as missing that are in this build.
+
 ## [1.0.0-beta.1] - 2026-11-27
 
 Release candidate for the public beta (decision D50). The tag and the PyPI release wait for approval.
