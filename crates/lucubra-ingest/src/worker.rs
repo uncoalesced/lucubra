@@ -59,11 +59,25 @@ pub const PYTHON_ENV: &str = "LUCUBRA_PYTHON";
 /// install in a virtual environment), otherwise the `uv tool` environment
 /// (on Windows `uv tool install` copies the launcher away from its venv).
 pub fn find_python() -> Option<PathBuf> {
-    if let Some(path) = std::env::var_os(PYTHON_ENV) {
-        return Some(PathBuf::from(path));
-    }
-    let exe = std::env::current_exe().ok()?;
-    find_python_in(exe.parent()?, uv_tool_dir().as_deref())
+    let from_env = std::env::var_os(PYTHON_ENV).map(PathBuf::from);
+    let exe = std::env::current_exe().ok();
+    pick_python(
+        from_env,
+        exe.as_deref().and_then(Path::parent),
+        uv_tool_dir().as_deref(),
+    )
+}
+
+/// `LUCUBRA_PYTHON` wins only when it names a real file: a copied placeholder
+/// such as `C:\path\to\python.exe` must not hide a working tool install.
+fn pick_python(
+    from_env: Option<PathBuf>,
+    exe_dir: Option<&Path>,
+    tool_dir: Option<&Path>,
+) -> Option<PathBuf> {
+    from_env
+        .filter(|p| p.is_file())
+        .or_else(|| find_python_in(exe_dir?, tool_dir))
 }
 
 /// The `uv tool` directory: `UV_TOOL_DIR`, else uv's platform default.
@@ -311,6 +325,32 @@ mod find_python_tests {
         assert_eq!(
             find_python_in(bin.path(), Some(tools.path())),
             Some(bin.path().join(name))
+        );
+    }
+
+    #[test]
+    fn a_placeholder_lucubra_python_does_not_hide_the_install() {
+        let tools = tempfile::tempdir().unwrap();
+        let sub = if cfg!(windows) { "Scripts" } else { "bin" };
+        let name = if cfg!(windows) {
+            "python.exe"
+        } else {
+            "python3"
+        };
+        let venv = tools.path().join("lucubra").join(sub);
+        std::fs::create_dir_all(&venv).unwrap();
+        std::fs::write(venv.join(name), b"").unwrap();
+        let bin = tempfile::tempdir().unwrap();
+        // Pasted straight from a docs snippet: the file does not exist.
+        let placeholder = Some(PathBuf::from(r"C:\path\to\python.exe"));
+        assert_eq!(
+            pick_python(placeholder, Some(bin.path()), Some(tools.path())),
+            Some(venv.join(name))
+        );
+        let real = venv.join(name);
+        assert_eq!(
+            pick_python(Some(real.clone()), Some(bin.path()), None),
+            Some(real)
         );
     }
 }
