@@ -7,7 +7,7 @@
 | Default budget tier | Free |
 | Elicitation forms | Supported by the host |
 | Applies to | Codex CLI, the Codex IDE extension, and the Codex tab in the ChatGPT desktop app. All three read the same `config.toml` |
-| Live-host status | Not verified on a live host |
+| Tested on the real app | Not yet. If you try it, please send a report |
 
 ChatGPT web and mobile chats do not read the Codex configuration. They cannot run a local server, so this page does not apply to them.
 
@@ -32,9 +32,6 @@ Add this table. Use single quotes for Windows paths so that backslashes are not 
 [mcp_servers.lucubra]
 command = 'C:\path\to\lucubra.exe'
 args = ["mcp", "-w", 'C:\Users\you\Documents\Study']
-
-[mcp_servers.lucubra.env]
-LUCUBRA_PYTHON = 'C:\path\to\python.exe'
 ```
 
 macOS or Linux:
@@ -48,10 +45,10 @@ args = ["mcp", "-w", "/path/to/Study"]
 Key names (`command`, `args`, `env`, optional `cwd`, `env_vars`) match the current Codex documentation, checked on 2026-11-23. The equivalent command line is:
 
 ```sh
-codex mcp add lucubra --env LUCUBRA_PYTHON=/path/to/python -- /path/to/lucubra mcp -w /path/to/Study
+codex mcp add lucubra -- /path/to/lucubra mcp -w /path/to/Study
 ```
 
-`LUCUBRA_PYTHON` is only needed when the executable is a launcher separate from its interpreter, as after `uv tool install` on Windows ([troubleshooting](../troubleshooting.md#python-worker-not-found)).
+ You don't need an `env` block for a normal `uv tool install`. Add one only for the cases in [troubleshooting](../troubleshooting.md#python-worker-not-found), and never paste a placeholder path into it.
 
 Restart Codex after editing the file.
 
