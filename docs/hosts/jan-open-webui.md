@@ -6,7 +6,7 @@
 | Mode | Engine if the MCP connection works |
 | Default budget tier | Local |
 | Elicitation forms | Open WebUI supports them; Jan does not document them |
-| Live-host status | Not verified on a live host |
+| Tested on the real app | Not yet. If you try it, please send a report |
 
 Jan connects to stdio servers directly. Open WebUI supports only Streamable HTTP MCP natively, so a stdio server such as Lucubra needs a proxy between them. Use Jan if you can; use Open WebUI only if you already run it.
 
@@ -52,7 +52,7 @@ Leave it running. Open `http://localhost:8000/docs` to see the generated API. Th
 
 Config-file mode runs several servers behind one proxy: `mcpo --config /path/to/config.json`, where the file has an `mcpServers` object with `command` and `args`, and each server appears at `http://localhost:8000/<name>`.
 
-Not verified on a live host. In particular the proxy connects to Lucubra under its own client name, so Lucubra most likely detects the generic profile, which gets the Free tier instead of Local. If responses are larger than your model handles, set the tier yourself:
+Nobody has tried this on the real app yet, so a report either way helps. In particular the proxy connects to Lucubra under its own client name, so Lucubra most likely detects the generic profile, which gets the Free tier instead of Local. If responses are larger than your model handles, set the tier yourself:
 
 > Use the Lucubra tool lucubra_profile to set my plan_tier to local.
 
