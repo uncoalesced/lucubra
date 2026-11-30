@@ -4,81 +4,59 @@
 
 # Lucubra
 
-Lucubra is a local-first study engine for students. It indexes a folder of course material (PDF, Office documents, spreadsheets, EPUB, CAD drawings, DICOM images and more) and exposes it to any AI assistant that supports the Model Context Protocol (MCP). The assistant reads only the parts of your material that a task needs, so long courses fit into a limited context window, and your files stay in the folder you chose.
+Lucubra is a study engine that runs on your own computer. Point it at a folder of course material (PDFs, Office files, spreadsheets, EPUBs, CAD drawings, DICOM scans and more) and any AI app that speaks the Model Context Protocol (MCP) can search it, read it, plan your revision and quiz you from it. The AI only pulls in the parts it needs for the task at hand, so a whole semester's notes don't have to fit in one chat, and your files never leave the folder you picked.
 
-> **Beta.** Lucubra 1.0.0-beta.1 is pre-release software for testing. Expect rough edges, and keep a copy of your original files. Report problems through the issue templates in this repository.
+> **Beta.** This is 1.0.0-beta.1, pre-release software for testing. Expect rough edges, keep a copy of your original files, and report problems through the issue templates.
 
-## Features
+## What it does
 
-- **One folder, many sources.** Point Lucubra at a workspace folder. It scans the files, hashes them, extracts text from every format it supports and records what it could not read.
-- **Searchable index.** Full-text search over extracted material, with results that cite the file and location.
-- **Progressive reading.** An index file for the root, subject indexes and unit cards let an assistant move from overview to detail without loading everything.
-- **Local event log.** Every change is recorded in plain-text JSONL files inside the workspace. You can read them, back them up and delete them.
-- **Works with your assistant.** Lucubra speaks MCP over standard input and output. It adapts its response sizes to the plan tier of the host you connect.
-- **Sync-friendly.** Each device writes its own log, so a workspace kept in a synced folder does not conflict on writes.
+- Reads a whole folder. It finds every file, works out its format, pulls out the text, and tells you which files it couldn't read.
+- Searches your notes. Results point at the exact file and page.
+- Lets the AI read in layers: an overview of the whole folder, then a subject, then a unit, instead of loading everything at once.
+- Plans and teaches. Study plans that fit your exams, eight teaching styles, practice questions grounded in your own notes, spaced review, mock exams and grade tracking.
+- Keeps a plain-text log of every change inside your folder. You can read it, back it up or delete it.
+- Works in a synced folder. Each device writes its own log, so Dropbox or OneDrive copies don't fight each other.
 
-### Not yet available in this build
+The only planned feature missing from this build is an optional vector search.
 
-- The optional vector search. It is planned and opt-in.
+## Setup
 
-## Install
+Setup has two parts: install the `lucubra` program and index your folder, then add one entry to your AI app's settings. [Getting started](docs/getting-started.md) walks through it step by step, with a check after each step so you know it worked before you move on. It also has a ready-made prompt if you want an AI coding agent to do the setup for you.
 
-Lucubra requires Python 3.11 or later for its extraction workers, and it installs with [uv](https://docs.astral.sh/uv/).
+The short version, if you've done this kind of thing before:
 
 ```sh
 uv tool install --prerelease allow lucubra
-lucubra --version
+lucubra doctor                         # first line must start with "ok       python"
+lucubra init   -w <full path to your study folder>
+lucubra ingest -w <full path to your study folder>
 ```
 
-Install scripts are in `packaging/`:
+Then add `lucubra` (by its full path) with the arguments `mcp -w <full path to your study folder>` to your AI app, and restart the app completely. Each app has its own page with the exact config:
 
-- Windows (PowerShell): `packaging/install.ps1`
-- macOS and Linux: `packaging/install.sh`
+| App | Starts on plan tier | Page |
+|---|---|---|
+| Claude Desktop | Free | [docs/hosts/claude-desktop.md](docs/hosts/claude-desktop.md) |
+| Claude Code | Paid | [docs/hosts/claude-code.md](docs/hosts/claude-code.md) |
+| Codex | Free | [docs/hosts/codex.md](docs/hosts/codex.md) |
+| Antigravity | Free | [docs/hosts/antigravity.md](docs/hosts/antigravity.md) |
+| Cursor | Free | [docs/hosts/cursor.md](docs/hosts/cursor.md) |
+| Windsurf | Free | [docs/hosts/windsurf.md](docs/hosts/windsurf.md) |
+| VS Code Copilot | Free | [docs/hosts/vscode-copilot.md](docs/hosts/vscode-copilot.md) |
+| LM Studio | Local | [docs/hosts/lm-studio.md](docs/hosts/lm-studio.md) |
+| Hermes Agent | Free | [docs/hosts/hermes-agent.md](docs/hosts/hermes-agent.md) |
+| Jan or Open WebUI | Local | [docs/hosts/jan-open-webui.md](docs/hosts/jan-open-webui.md) |
+| Any other MCP app | Free | [docs/hosts/generic.md](docs/hosts/generic.md) |
 
-For Claude Desktop, download `lucubra.mcpb` from the release page and open it. Claude Desktop installs the bundle as an extension. The bundle uses `uv` to fetch Lucubra and its dependencies.
+In a new chat, ask the assistant to call `lucubra_orient`. It reports what's indexed and suggests what to do next.
 
-Pre-built wheels and the bundle are attached to each GitHub pre-release.
+Claude Desktop users can also install the `lucubra.mcpb` bundle from the releases page. You still need the `lucubra` program from the steps above to set up your folder first. Pre-built wheels and the bundle are attached to each GitHub pre-release, and `packaging/` has install scripts for Windows (`install.ps1`) and macOS or Linux (`install.sh`).
 
-## Quick start
-
-1. Create a workspace and index a folder of material:
-
-   ```sh
-   lucubra init --workspace ~/Study/Biology
-   lucubra scan --workspace ~/Study/Biology
-   lucubra ingest --workspace ~/Study/Biology
-   ```
-
-2. Check what was indexed, and what could not be read:
-
-   ```sh
-   lucubra status --workspace ~/Study/Biology
-   lucubra doctor --workspace ~/Study/Biology
-   ```
-
-3. Connect your AI host. Add Lucubra to the host's MCP configuration with the workspace path. Each host has its own page with the exact settings:
-
-   | Host | Default plan tier | Host page |
-   |---|---|---|
-   | Claude Desktop | Free | [docs/hosts/claude-desktop.md](docs/hosts/claude-desktop.md) |
-   | Claude Code | Paid | [docs/hosts/claude-code.md](docs/hosts/claude-code.md) |
-   | Codex | Free | [docs/hosts/codex.md](docs/hosts/codex.md) |
-   | Antigravity | Free | [docs/hosts/antigravity.md](docs/hosts/antigravity.md) |
-   | Cursor | Free | [docs/hosts/cursor.md](docs/hosts/cursor.md) |
-   | Windsurf | Free | [docs/hosts/windsurf.md](docs/hosts/windsurf.md) |
-   | VS Code Copilot | Free | [docs/hosts/vscode-copilot.md](docs/hosts/vscode-copilot.md) |
-   | LM Studio | Local | [docs/hosts/lm-studio.md](docs/hosts/lm-studio.md) |
-   | Hermes Agent | Free | [docs/hosts/hermes-agent.md](docs/hosts/hermes-agent.md) |
-   | Jan or Open WebUI | Local | [docs/hosts/jan-open-webui.md](docs/hosts/jan-open-webui.md) |
-   | Any other MCP client | Free | [docs/hosts/generic.md](docs/hosts/generic.md) |
-
-4. Ask your assistant to orient itself. It calls `lucubra_orient` first and reads the index before it reads any unit.
-
-For the full walkthrough, see [docs/getting-started.md](docs/getting-started.md). If something fails, see [docs/troubleshooting.md](docs/troubleshooting.md).
+If something goes wrong, [troubleshooting](docs/troubleshooting.md) lists the messages people actually hit and what each one means.
 
 ## Plan tiers and response budgets
 
-Lucubra limits the size of each response so that a host with a small context window or a free plan does not fill up. The limits depend on the tier:
+Lucubra caps the size of each response so a free plan or a small local model doesn't fill up halfway through a session. The caps depend on the tier:
 
 | Tier | Orientation response | Other responses | Session total before wrap-up |
 |---|---|---|---|
@@ -86,13 +64,13 @@ Lucubra limits the size of each response so that a host with a small context win
 | Paid | 1,500 tokens | 6,000 tokens | 80,000 tokens |
 | Local | 700 tokens | 1,500 tokens | 12,000 tokens |
 
-Lucubra picks the tier from the host's name. If you pay for a plan that allows longer responses, set your tier in your profile with `lucubra_profile`. Each host page explains how to set the tier. Use this setting when responses are shorter than your plan allows.
+Lucubra guesses the tier from the app's name, and it can't see what you pay for. If you're on a paid plan and answers feel short, ask the assistant to "use lucubra_profile to set my plan_tier to paid". Each app page shows the details.
 
 ## Privacy
 
-Lucubra makes no network connections of its own. It has no telemetry and no update check. Everything it stores stays in your workspace folder and in one application-data directory on your machine.
+Lucubra doesn't connect to the internet on its own. There's no telemetry and no update check. Everything it stores lives in your study folder and in one app-data folder on your computer.
 
-The text of your material leaves the machine only when your AI host receives it through MCP. The host then decides where that content goes. Read [DATA_HANDLING.md](DATA_HANDLING.md) for every path Lucubra reads and writes, what can leave the machine, how long each item is kept and how to delete it. [PRIVACY.md](PRIVACY.md) is the short version.
+Your material leaves the computer only when your AI app receives it through MCP, and from then on the app decides where it goes. For a cloud AI, that means the provider sees whatever the assistant reads, so don't connect a folder you wouldn't paste into that chat. Read [DATA_HANDLING.md](DATA_HANDLING.md) for every path Lucubra reads and writes, what can leave the machine, how long each item is kept and how to delete it. [PRIVACY.md](PRIVACY.md) is the short version.
 
 ## Documentation
 
@@ -106,13 +84,13 @@ The text of your material leaves the machine only when your AI host receives it 
 - [Terms](TERMS.md)
 - [Changelog](CHANGELOG.md)
 
-Some code comments refer to design documents (SPEC, HOST_MATRIX and BUILD_PLAN) that are kept outside this repository. The decision records in `docs/adr/` carry the decisions that matter to contributors.
+Some code comments mention design documents (SPEC, HOST_MATRIX and BUILD_PLAN) that live outside this repository. The decisions that matter to contributors are in the records under `docs/adr/`.
 
 ## Contributing
 
-Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, the checks that CI runs and the commit conventions. Everyone taking part must follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the development setup, the checks CI runs and the commit conventions. Everyone taking part must follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-To report a bug or an incompatibility with an AI host, use the issue templates. To report a security problem, use private reporting described in [SECURITY.md](SECURITY.md).
+Use the issue templates for bugs and for problems with a particular AI app. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Licence
 
