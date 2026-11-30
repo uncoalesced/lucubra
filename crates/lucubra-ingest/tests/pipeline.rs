@@ -146,3 +146,26 @@ fn pipeline_reports_files_missing_from_disk() {
     assert_eq!(report.missing, ["inbox/gone.md"]);
     assert!(report.processed.is_empty());
 }
+
+#[test]
+fn pipeline_retries_transient_failures() {
+    let root = tempfile::tempdir().unwrap();
+    let data = tempfile::tempdir().unwrap();
+    let ws = Workspace::init(root.path(), data.path()).unwrap();
+    write(root.path(), "inbox/cells.md", b"# Cells\nChlorophyll.\n");
+    let hashed = scan(&ws).unwrap();
+    let hash = hashed.hashed[0].hash.clone();
+    // A laptop slept mid-extraction: the file was logged as a timeout.
+    ws.append(
+        "file.failed",
+        serde_json::json!({"hash": hash, "path": "inbox/cells.md", "format": "markdown",
+            "outcome": "failed", "code": "timeout", "detail": "slow"}),
+    )
+    .unwrap();
+    let report = extract_pending(&ws, None).unwrap();
+    assert_eq!(report.held, 0);
+    assert!(matches!(
+        outcome_of(&report, "inbox/cells.md"),
+        Outcome::Extracted { .. }
+    ));
+}

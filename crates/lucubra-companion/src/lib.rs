@@ -114,9 +114,22 @@ impl Companion {
         let out = self.route(ws, req, t);
         if req.query("font") == Some("readable") {
             // Readable font option (A9): a class on <body>, CSS only, no font download.
-            let html =
-                String::from_utf8_lossy(&out).replacen("<body>", "<body class=\"readable\">", 1);
-            return html.into_bytes();
+            // The body grows, so Content-Length is rewritten to match.
+            let text = String::from_utf8_lossy(&out);
+            if let Some((head, body)) = text.split_once("\r\n\r\n") {
+                let body = body.replacen("<body>", "<body class=\"readable\">", 1);
+                let head: Vec<String> = head
+                    .split("\r\n")
+                    .map(|l| {
+                        if l.to_ascii_lowercase().starts_with("content-length:") {
+                            format!("Content-Length: {}", body.len())
+                        } else {
+                            l.to_owned()
+                        }
+                    })
+                    .collect();
+                return format!("{}\r\n\r\n{body}", head.join("\r\n")).into_bytes();
+            }
         }
         out
     }
@@ -346,9 +359,7 @@ fn budget(ws: &Workspace) -> usize {
 }
 
 fn today() -> i64 {
-    std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_secs() as i64 / 86_400)
+    lucubra_core::planner::today_local()
 }
 
 fn status_body(ws: &Workspace, t: &str) -> String {
@@ -553,6 +564,11 @@ mod tests {
         };
         let ok = String::from_utf8(c.respond(&ws, &req(&c.token.clone()))).unwrap();
         assert!(ok.contains("<body class=\"readable\">"), "{ok}");
+        let (head, body) = ok.split_once("\r\n\r\n").unwrap();
+        assert!(
+            head.contains(&format!("Content-Length: {}", body.len())),
+            "{head}"
+        );
         assert!(ok.contains("font=readable") && ok.contains(".readable"));
         assert!(!ok.contains("<script") && !ok.contains("https://"));
         let denied = String::from_utf8(c.respond(&ws, &req("wrong"))).unwrap();

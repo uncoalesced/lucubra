@@ -296,6 +296,18 @@ fn validate_and_apply_field(
                 if let Some(subj) = obj.get("subject").and_then(Value::as_str) {
                     check_slug(&format!("exams[{idx}].subject"), subj)?;
                 }
+                // The planner ignores an exam whose date it cannot read; say so now.
+                if let Some(date) = obj.get("date")
+                    && date
+                        .as_str()
+                        .and_then(lucubra_core::planner::days_from_iso)
+                        .is_none()
+                {
+                    return Err(ToolError::new(
+                        ToolErrorCode::InvalidArguments,
+                        format!("exams[{idx}].date must be YYYY-MM-DD"),
+                    ));
+                }
                 payload["id"] = Value::String(id.to_owned());
                 ctx.ws.append("exam.set", payload).map_err(ws_err)?;
                 ids.push(id.to_owned());

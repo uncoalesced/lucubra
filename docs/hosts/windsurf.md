@@ -6,7 +6,7 @@
 | Mode | Engine (local MCP server) |
 | Default budget tier | Free |
 | Elicitation forms | Not documented by the host |
-| Live-host status | Not verified on a live host. The configuration location and snippet below are not confirmed against current documentation |
+| Tested on the real app | Not yet. The configuration location and snippet below are not confirmed against current documentation |
 
 Windsurf reads `AGENTS.md` automatically when the workspace is the open folder.
 
@@ -32,10 +32,7 @@ Expected file:
   "mcpServers": {
     "lucubra": {
       "command": "C:\\path\\to\\lucubra.exe",
-      "args": ["mcp", "-w", "C:\\Users\\you\\Documents\\Study"],
-      "env": {
-        "LUCUBRA_PYTHON": "C:\\path\\to\\python.exe"
-      }
+      "args": ["mcp", "-w", "C:\\Users\\you\\Documents\\Study"]
     }
   }
 }
@@ -54,7 +51,7 @@ macOS or Linux:
 }
 ```
 
-`LUCUBRA_PYTHON` is only needed when the executable is a launcher separate from its interpreter, as after `uv tool install` on Windows ([troubleshooting](../troubleshooting.md#python-worker-not-found)). After saving, use the refresh control of the MCP panel or restart Windsurf.
+ You don't need an `env` block for a normal `uv tool install`. Add one only for the cases in [troubleshooting](../troubleshooting.md#python-worker-not-found), and never paste a placeholder path into it. After saving, use the refresh control of the MCP panel or restart Windsurf.
 
 ## Verify the connection
 

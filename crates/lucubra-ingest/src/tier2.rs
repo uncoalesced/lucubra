@@ -58,12 +58,22 @@ impl Drop for TempWorkDir {
 }
 
 fn run_with_timeout(mut cmd: Command, timeout: Duration, label: &str) -> Result<(), Tier2Error> {
+    // Nothing reads stdout; stderr is drained on a thread so a chatty tool
+    // (Blender prints a lot) never blocks on a full pipe.
     cmd.stdin(Stdio::null())
-        .stdout(Stdio::piped())
+        .stdout(Stdio::null())
         .stderr(Stdio::piped());
     let mut child = cmd
         .spawn()
         .map_err(|e| err("worker_crashed", format!("starting {label}: {e}"), None))?;
+    let drain = child.stderr.take().map(|mut pipe| {
+        std::thread::spawn(move || {
+            let mut buf = Vec::new();
+            let _ = std::io::Read::read_to_end(&mut pipe, &mut buf);
+            let tail = buf.len().saturating_sub(4096);
+            String::from_utf8_lossy(&buf[tail..]).trim().to_owned()
+        })
+    });
     let deadline = Instant::now() + timeout;
     loop {
         match child.try_wait() {
@@ -71,11 +81,7 @@ fn run_with_timeout(mut cmd: Command, timeout: Duration, label: &str) -> Result<
                 if status.success() {
                     return Ok(());
                 }
-                let out = child.wait_with_output().ok();
-                let stderr = out
-                    .as_ref()
-                    .map(|o| String::from_utf8_lossy(&o.stderr).trim().to_owned())
-                    .unwrap_or_default();
+                let stderr = drain.and_then(|h| h.join().ok()).unwrap_or_default();
                 let msg = if stderr.is_empty() {
                     format!("{label} exited with {status}")
                 } else {
@@ -303,5 +309,35 @@ mod tests {
         let disable = args.iter().position(|a| a == "--disable-autoexec").unwrap();
         let file = args.iter().position(|a| a == "a.blend").unwrap();
         assert!(disable < file, "autoexec must be off before the file loads");
+    }
+
+    #[test]
+    fn chatty_tool_does_not_block_on_full_pipes() {
+        // 1 MB on each stream overflows any OS pipe buffer.
+        let dir = std::env::temp_dir().join(format!("lucubra-chatty-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let big = dir.join("big.txt");
+        fs::write(&big, format!("{}boom", "e".repeat(1_000_000))).unwrap();
+        let shell = |tail: &str| {
+            let b = big.display();
+            #[cfg(windows)]
+            {
+                use std::os::windows::process::CommandExt;
+                let mut c = Command::new("cmd");
+                c.raw_arg(format!("/C type \"{b}\" & type \"{b}\" 1>&2{tail}"));
+                c
+            }
+            #[cfg(not(windows))]
+            {
+                let mut c = Command::new("sh");
+                c.args(["-c", &format!("cat '{b}'; cat '{b}' >&2{tail}")]);
+                c
+            }
+        };
+        run_with_timeout(shell(""), Duration::from_secs(30), "chatty").unwrap();
+        let e =
+            run_with_timeout(shell(" & exit 3"), Duration::from_secs(30), "failing").unwrap_err();
+        assert!(e.code == "corrupt" && e.detail.ends_with("boom"), "{e:?}");
+        let _ = fs::remove_dir_all(&dir);
     }
 }

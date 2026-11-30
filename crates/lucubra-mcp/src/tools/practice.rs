@@ -101,9 +101,9 @@ fn now_ms() -> i64 {
         .map_or(0, |d| d.as_millis() as i64)
 }
 
-/// Today as days since the epoch (UTC).
+/// Today as days since the epoch, in the student's local time zone.
 pub fn today_day() -> i64 {
-    now_ms() / 86_400_000
+    lucubra_core::planner::today_local()
 }
 
 fn day_arg(args: &Map<String, Value>) -> std::result::Result<i64, ToolError> {

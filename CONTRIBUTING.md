@@ -69,6 +69,8 @@ The wheel job builds the package with `uvx maturin build --release --out dist` o
 
 - `cargo test --workspace` runs the Rust unit and integration tests. Some MCP transcript tests start the `lucubra` binary, so they build it first.
 - `uv run pytest` runs the Python worker tests. They use the fixture corpus in `tests/fixtures/`, whose manifest is `tests/fixtures/MANIFEST.json`.
+- `uv run --no-project python scripts/smoke_install.py --full` runs a whole study journey against the `lucubra` on your PATH, the way an AI app would. Use it to check an installed build end to end. [TESTING.md](TESTING.md#testing-with-an-ai-agent) has a prompt for running it, and the rest of a test pass, with an AI agent.
+- On Windows, the ingest `corpus` test fails with "landed outside notes/" when `TMP` and `TEMP` use the short `C:\Users\ABCDEF~1\...` form. Set both to the long path and run it again.
 - The default test run does not need the optional Tier 2 tools (ODA File Converter, LibreDWG or Blender). Say in your pull request which of them you ran.
 
 ## Source file headers

@@ -8,7 +8,7 @@
 | Elicitation forms | Not documented by the host; onboarding questions are asked in conversation |
 | Renders artifacts | Yes |
 | Pointer file | `GEMINI.md` is written for this host (Antigravity also reads `AGENTS.md`) |
-| Live-host status | Not verified on a live host |
+| Tested on the real app | Not yet. If you try it, please send a report |
 
 Antigravity and Antigravity CLI replaced Gemini CLI for Free, Pro and Ultra consumer accounts on 2026-06-18. This is the Google route to Engine mode, including outside the United States where the Gemini app cannot add custom servers.
 
@@ -32,10 +32,7 @@ The file holds one JSON object with an `mcpServers` map:
   "mcpServers": {
     "lucubra": {
       "command": "C:\\path\\to\\lucubra.exe",
-      "args": ["mcp", "-w", "C:\\Users\\you\\Documents\\Study"],
-      "env": {
-        "LUCUBRA_PYTHON": "C:\\path\\to\\python.exe"
-      }
+      "args": ["mcp", "-w", "C:\\Users\\you\\Documents\\Study"]
     }
   }
 }
@@ -54,7 +51,7 @@ macOS or Linux:
 }
 ```
 
-Supported fields for a local server are `command`, `args`, `env` and `cwd`. Antigravity supports stdio and Streamable HTTP transports. The key names were checked against the Antigravity MCP documentation on 2026-11-23. `LUCUBRA_PYTHON` is only needed when the executable is a launcher separate from its interpreter, as after `uv tool install` on Windows ([troubleshooting](../troubleshooting.md#python-worker-not-found)).
+Supported fields for a local server are `command`, `args`, `env` and `cwd`. Antigravity supports stdio and Streamable HTTP transports. The settings match the Antigravity documentation as of 23 November 2026. You don't need an `env` block for a normal `uv tool install`. Add one only for the cases in [troubleshooting](../troubleshooting.md#python-worker-not-found), and never paste a placeholder path into it.
 
 You can also add the entry from the interface: in the IDE open the "..." menu of the agent panel, choose MCP Servers, then Manage MCP Servers and View raw config. In the CLI, type `/mcp`.
 

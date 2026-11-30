@@ -146,11 +146,7 @@ fn term_close(ws: &Workspace, term: &str, keep: &[String]) -> lucubra_core::Resu
         bad("the term label may use letters, digits, spaces, '-', '_' and '.' (at most 40 characters)".into())
     })?;
     let state = ws.replay()?.state;
-    let day = (std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0)
-        / 86_400) as i64;
+    let day = lucubra_core::planner::today_local();
     let payload =
         lucubra_core::grades::close_payload(&state, term.trim(), keep, day).map_err(bad)?;
     // Copy generated files only; the user's notes and sources stay where they are.

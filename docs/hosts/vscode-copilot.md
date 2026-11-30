@@ -6,7 +6,7 @@
 | Mode | Engine (local MCP server) |
 | Default budget tier | Free |
 | Elicitation forms | Form and URL modes supported by the host |
-| Live-host status | Not verified on a live host. VS Code's MCP configuration is changing, and the two documented formats are both given below |
+| Tested on the real app | Not yet. VS Code's MCP configuration is changing, and the two documented formats are both given below |
 
 VS Code has the broadest MCP specification coverage of the editors Lucubra supports. Copilot has a free tier. The host matrix lists local stdio MCP as working on the free tiers of VS Code, Cursor and Windsurf (checked 2026-11-14) but this was not tested.
 
@@ -31,10 +31,7 @@ The top-level key in this format is `servers`, not `mcpServers`.
     "lucubra": {
       "type": "stdio",
       "command": "C:\\path\\to\\lucubra.exe",
-      "args": ["mcp", "-w", "C:\\Users\\you\\Documents\\Study"],
-      "env": {
-        "LUCUBRA_PYTHON": "C:\\path\\to\\python.exe"
-      }
+      "args": ["mcp", "-w", "C:\\Users\\you\\Documents\\Study"]
     }
   }
 }
@@ -73,7 +70,7 @@ The current VS Code documentation describes a newer format and calls the `server
 }
 ```
 
-Not verified on a live host. Use whichever format your VS Code version shows in the "MCP: Open User Configuration" file. `LUCUBRA_PYTHON` is only needed when the executable is a launcher separate from its interpreter, as after `uv tool install` on Windows ([troubleshooting](../troubleshooting.md#python-worker-not-found)).
+Nobody has tried this on the real app yet, so a report either way helps. Use whichever format your VS Code version shows in the "MCP: Open User Configuration" file. You don't need an `env` block for a normal `uv tool install`. Add one only for the cases in [troubleshooting](../troubleshooting.md#python-worker-not-found), and never paste a placeholder path into it.
 
 ## Verify the connection
 

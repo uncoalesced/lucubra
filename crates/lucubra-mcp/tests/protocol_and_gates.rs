@@ -242,6 +242,16 @@ async fn s23_read_only_mode_blocks_writes_and_allows_reads() {
     assert!(err);
     assert_eq!(env["code"], "invalid_state");
 
+    // Export writes files too.
+    let (err, env) = unwrap_envelope(
+        server
+            .handle_call_raw("lucubra_export", json_obj(json!({ "action": "dashboard" })))
+            .await
+            .unwrap(),
+    );
+    assert!(err);
+    assert_eq!(env["code"], "invalid_state");
+
     let (err, _) = unwrap_envelope(
         server
             .handle_call_raw("lucubra_orient", None)

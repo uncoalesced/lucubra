@@ -6,7 +6,7 @@
 | Mode | Engine (local MCP server) |
 | Default budget tier | Free |
 | Elicitation forms | Form mode supported; a rendering bug in the macOS Agents window was reported |
-| Live-host status | Not verified on a live host |
+| Tested on the real app | Not yet. If you try it, please send a report |
 
 Cursor reads `AGENTS.md` automatically, so the workspace index that Lucubra generates is visible to it when the workspace is the open folder.
 
@@ -29,10 +29,7 @@ On a Windows machine with Cursor installed, `%USERPROFILE%\.cursor\mcp.json` exi
     "lucubra": {
       "type": "stdio",
       "command": "C:\\path\\to\\lucubra.exe",
-      "args": ["mcp", "-w", "C:\\Users\\you\\Documents\\Study"],
-      "env": {
-        "LUCUBRA_PYTHON": "C:\\path\\to\\python.exe"
-      }
+      "args": ["mcp", "-w", "C:\\Users\\you\\Documents\\Study"]
     }
   }
 }
@@ -52,7 +49,7 @@ macOS or Linux:
 }
 ```
 
-`command` must be on your path or be a full path. The key names were checked against the current Cursor documentation on 2026-11-23; the documentation's field table lists `type` as required for stdio servers while its examples omit it, so the snippet includes it. `LUCUBRA_PYTHON` is only needed when the executable is a launcher separate from its interpreter, as after `uv tool install` on Windows ([troubleshooting](../troubleshooting.md#python-worker-not-found)).
+`command` must be on your path or be a full path. The settings match the Cursor documentation as of 23 November 2026; the documentation's field table lists `type` as required for stdio servers while its examples omit it, so the snippet includes it. You don't need an `env` block for a normal `uv tool install`. Add one only for the cases in [troubleshooting](../troubleshooting.md#python-worker-not-found), and never paste a placeholder path into it.
 
 Cursor picks up the file when you save it. If the server does not appear, restart Cursor.
 
