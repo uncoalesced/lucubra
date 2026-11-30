@@ -7,7 +7,7 @@
 | Default budget tier | Free |
 | Elicitation forms | Treated as unsupported; onboarding questions are asked in conversation |
 | Renders artifacts | Yes |
-| Live-host status | Not verified on a live host. The server side was verified by a scripted stdio client that announces itself as `claude-ai` |
+| Tested on the real app | Not yet. Lucubra's side was checked with a script that connects the way the app does, as `claude-ai` |
 
 Local MCP servers work in Claude Desktop on Windows, macOS and Linux without a plan restriction. There are two ways to connect Lucubra: the `lucubra.mcpb` bundle, or a manual entry in `claude_desktop_config.json`.
 
@@ -31,7 +31,7 @@ command -v lucubra                       # macOS, Linux
 
 Download `lucubra.mcpb` from the GitHub release page. In Claude Desktop open Settings, then Extensions, and install the file (dragging it into the window also works in current versions). The bundle asks for the workspace folder ("Study folder") and starts the server with `uv run`, so `uv` must be installed. The manifest does not create the workspace: initialise the folder first with `lucubra init -w <workspace>` from the command-line tool, otherwise the server exits with `is not a Lucubra workspace; run lucubra init there first`.
 
-Not verified on a live Claude Desktop. If the bundle does not install, use option B and report it with the host-report form in [TESTING.md](../../TESTING.md).
+Nobody has tried the bundle in the real Claude Desktop yet. If the bundle does not install, use option B and report it with the host-report form in [TESTING.md](../../TESTING.md).
 
 ## Option B: edit the config file
 
@@ -53,10 +53,7 @@ Add the server under `mcpServers`. If the file already has other servers, add on
   "mcpServers": {
     "lucubra": {
       "command": "C:\\path\\to\\lucubra.exe",
-      "args": ["mcp", "-w", "C:\\Users\\you\\Documents\\Study"],
-      "env": {
-        "LUCUBRA_PYTHON": "C:\\path\\to\\python.exe"
-      }
+      "args": ["mcp", "-w", "C:\\Users\\you\\Documents\\Study"]
     }
   }
 }
@@ -78,7 +75,7 @@ macOS or Linux:
 Notes on the snippet:
 
 - Escape every backslash in JSON as `\\`, or use forward slashes.
-- `LUCUBRA_PYTHON` is only needed when the executable is a launcher that is not in the same folder as the interpreter, as happens after `uv tool install` on Windows. If `command` points at the executable inside the tool or virtual environment, drop the `env` block. See [troubleshooting](../troubleshooting.md#python-worker-not-found).
+- You don't need an `env` block after a normal `uv tool install`; Lucubra finds its Python workers itself. Add one only for the cases in [troubleshooting](../troubleshooting.md#python-worker-not-found), and never paste a placeholder path into it.
 - Claude Desktop passes a minimal environment to servers. Add `LUCUBRA_DATA_DIR` to `env` if you moved the data directory.
 - The key names (`mcpServers`, `command`, `args`, `env`) match the current Model Context Protocol documentation for Claude Desktop, checked on 2026-11-23.
 
@@ -139,4 +136,4 @@ Valid values are `free`, `paid` and `local`. The setting follows the workspace, 
 - No forms: Claude Desktop is treated as not supporting MCP elicitation, so profile questions arrive as chat questions.
 - A long first `lucubra_ingest` call can run past the app's tool timeout. Ingest from a terminal first.
 - Scanned pages and photographed notes need the assistant to read page images. Free usage limits can run out before a large batch is transcribed.
-- The `.mcpb` route and the Microsoft Store config location are not verified on a live host.
+- The `.mcpb` route and the Microsoft Store config location are not yet tried on the real app.
