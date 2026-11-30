@@ -5,7 +5,7 @@
 | Host id reported by Lucubra | `generic` for any client name Lucubra does not recognise |
 | Mode | Engine (local MCP server) |
 | Default budget tier | Free |
-| Live-host status | The stdio transport was verified with the MCP Inspector 2.13.0 command-line client and with a scripted client |
+| Tested | Checked with the MCP Inspector 2.13.0 command-line client and with a scripted client |
 
 Any application that can start a local MCP server over stdio can use Lucubra. The profile is chosen from the client name the application sends when it connects. A client that Lucubra does not recognise gets the generic profile with the Free tier. A host that is not listed in the other pages but is a known product, for example one added after this beta, is still handled this way.
 
@@ -18,7 +18,7 @@ lucubra mcp -w <absolute path of the workspace>
 - Transport: stdio. Lucubra writes protocol messages to standard output and logs to standard error. Set `LUCUBRA_LOG=debug` for more detail.
 - The workspace must already exist (`lucubra init -w <workspace>`). Otherwise the process exits with `is not a Lucubra workspace; run lucubra init there first`.
 - Use a full path to the `lucubra` executable and an absolute workspace path. Hosts start servers from folders you do not control.
-- Environment: pass `LUCUBRA_PYTHON` when the executable is a launcher that is not beside its interpreter, and `LUCUBRA_DATA_DIR` if you moved the data directory. Many hosts start servers with an empty environment, so these belong in the host's own `env` setting. See [troubleshooting](../troubleshooting.md#a-host-starts-the-server-with-an-empty-environment).
+- Environment: nothing is needed after a normal `uv tool install`. Pass `LUCUBRA_DATA_DIR` if you moved the data directory, and `LUCUBRA_PYTHON` only in the cases [troubleshooting](../troubleshooting.md#python-worker-not-found) describes. Many hosts start servers with an empty environment, so these belong in the host's own `env` setting. See [troubleshooting](../troubleshooting.md#a-host-starts-the-server-with-an-empty-environment).
 
 ## The common configuration shape
 
@@ -30,10 +30,7 @@ Most hosts accept some form of this JSON. The top-level key (`mcpServers` or `se
     "lucubra": {
       "type": "stdio",
       "command": "/path/to/lucubra",
-      "args": ["mcp", "-w", "/path/to/Study"],
-      "env": {
-        "LUCUBRA_PYTHON": "/path/to/python"
-      }
+      "args": ["mcp", "-w", "/path/to/Study"]
     }
   }
 }
