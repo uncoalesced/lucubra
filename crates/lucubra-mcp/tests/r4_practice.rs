@@ -281,3 +281,30 @@ async fn s53_mock_test_exports_a_paper_and_grades_the_read_back() {
     )
     .await;
 }
+
+#[tokio::test]
+async fn a_bad_item_stores_none_of_the_batch() {
+    let fx = open("claude-ai").await;
+    let log = || {
+        let mut text = String::new();
+        for e in std::fs::read_dir(fx.root.path().join(".lucubra/events"))
+            .unwrap()
+            .flatten()
+        {
+            text.push_str(&std::fs::read_to_string(e.path()).unwrap_or_default());
+        }
+        text.matches("item.created").count()
+    };
+    let before = log();
+    refused(
+        &fx,
+        "lucubra_submit",
+        json!({"action": "items", "unit": "torts/duty", "mode": "extended", "items": [
+            {"type": "true_false", "prompt": "good", "answer": "true"},
+            {"type": "true_false", "prompt": "bad", "answer": "true", "past_paper": {"year": 24}}
+        ]}),
+        "invalid_arguments",
+    )
+    .await;
+    assert_eq!(log(), before, "the good item must not be stored alone");
+}

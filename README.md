@@ -19,12 +19,7 @@ Lucubra is a local-first study engine for students. It indexes a folder of cours
 
 ### Not yet available in this build
 
-- Planner, study sessions, practice and exam simulation (`lucubra_plan`, `lucubra_practice`).
-- Export of study files and flashcards (`lucubra_export`).
-- Fetching from listed websites (`fetch` action of `lucubra_ingest`).
-- Calendar reading, the optional vector search, and the companion page for hosts that cannot run a local server. These are planned and opt-in.
-
-The empty crates `lucubra-pack` and `lucubra-companion` are reserved for the planned pack builder and companion page.
+- The optional vector search. It is planned and opt-in.
 
 ## Install
 

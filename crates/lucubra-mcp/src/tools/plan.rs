@@ -6,7 +6,7 @@
 //! S24, S25, S39). Scheduling is deterministic: see `lucubra_core::planner`.
 
 use std::io::Read;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::Duration;
 
 use lucubra_core::calendar::{busy_per_day, ics_intervals, parse_minutes, stored_url};
 use lucubra_core::planner::{
@@ -84,20 +84,15 @@ fn outcome(data: Value, next: &str, warnings: Vec<String>, limits: BudgetLimits)
 fn today(args: &Map<String, Value>) -> std::result::Result<i64, ToolError> {
     match opt_str(args, "today")? {
         Some(s) => days_from_iso(s).ok_or_else(|| invalid("today must be a date like 2026-11-23")),
-        None => {
-            let secs = SystemTime::now()
-                .duration_since(UNIX_EPOCH)
-                .map_or(0, |d| d.as_secs());
-            Ok((secs / 86_400) as i64)
-        }
+        None => Ok(lucubra_core::planner::today_local()),
     }
 }
 
 /// Downloads an iCal feed. Errors never include the address, which works
 /// like a password (S24).
 fn fetch_ics(url: &str) -> std::result::Result<String, &'static str> {
-    let local = url.starts_with("http://127.0.0.1") || url.starts_with("http://localhost");
-    if !url.starts_with("https://") && !local {
+    // Same URL rules as `fetch`: exact loopback host for http, no user info.
+    if crate::fetch::parse(url).is_err() {
         return Err("the calendar address must start with https://");
     }
     let agent: ureq::Agent = ureq::Agent::config_builder()
@@ -140,9 +135,20 @@ fn build(
     default_days: u64,
     focus_span: f64,
 ) -> std::result::Result<Proposal, ToolError> {
+    // The student's block and break lengths (PREFERENCES.md) override the defaults.
+    let pref = |k: &str| {
+        lucubra_core::preferences::get(state, k)
+            .and_then(Value::as_u64)
+            .map(|n| n as u32)
+    };
+    let block = pref("block_minutes");
+    let defaults = PlannerConfig::default();
     let cfg = PlannerConfig {
         focus_span,
-        ..PlannerConfig::default()
+        block_min: block.unwrap_or(defaults.block_min),
+        block_max: block.unwrap_or(defaults.block_max),
+        short_break: pref("break_minutes"),
+        ..defaults
     };
     let days = opt_u64(
         args,
@@ -279,7 +285,7 @@ fn edited_blocks(raw: &[Value]) -> std::result::Result<Vec<Value>, ToolError> {
     for (idx, b) in raw.iter().enumerate() {
         let s = |k: &str| b.get(k).and_then(Value::as_str);
         let date = s("date")
-            .filter(|d| days_from_iso(d).is_some())
+            .filter(|d| d.len() == 10 && days_from_iso(d).is_some())
             .ok_or_else(|| invalid(format!("blocks[{idx}].date must be YYYY-MM-DD")))?;
         let subject = s("subject").unwrap_or("");
         check_slug(&format!("blocks[{idx}].subject"), subject)?;
@@ -503,5 +509,25 @@ pub fn execute(
             ))
         }
         _ => unreachable!(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::fetch_ics;
+
+    #[test]
+    fn ical_fetch_refuses_lookalike_loopback_hosts() {
+        for url in [
+            "http://localhost.evil.example/cal.ics",
+            "http://127.0.0.1.evil.example/cal.ics",
+            "http://user@localhost/cal.ics",
+        ] {
+            assert_eq!(
+                fetch_ics(url),
+                Err("the calendar address must start with https://"),
+                "{url}"
+            );
+        }
     }
 }

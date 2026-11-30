@@ -174,6 +174,15 @@ def test_pdf_metadata_tables_and_render_bounds(pdf_file, tmp_path):
     assert "| Item | Score |" in table_res["chunks"][0]["text"]
 
 
+def test_pdf_table_pass_stops_at_its_time_budget(pdf_file):
+    # A spent budget skips tables instead of running past the worker timeout.
+    from lucubra_workers.pdf import _extract_tables_by_page
+
+    path = pdf_file(_make_ruled_table_pdf(), "budget.pdf")
+    assert _extract_tables_by_page(path, budget_s=-1) == {}
+    assert "| Item | Score |" in _extract_tables_by_page(path)[1]
+
+
 def _make_ruled_table_pdf() -> bytes:
     stream = (
         "q 1 w 50 700 200 40 re S 150 700 m 150 740 l S 50 720 m 250 720 l S Q\n"

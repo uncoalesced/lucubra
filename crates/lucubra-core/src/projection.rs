@@ -59,7 +59,10 @@ pub fn is_projection_path(rel: &str) -> bool {
         ["subjects", s, u, "UNIT.md"] => is_slug(s) && is_slug(u),
         ["schedule", "lucubra-plan.ics"] => true,
         ["sessions", f] => {
-            (f.starts_with("SESSION_") || f.starts_with("SCRIPT_")) && f.ends_with(".md")
+            (f.starts_with("SESSION_") || f.starts_with("SCRIPT_"))
+                && f.ends_with(".md")
+                && !f.contains(['\\', ':'])
+                && !f.contains("..")
         }
         _ => false,
     }
@@ -424,25 +427,41 @@ struct Timed<'a> {
 }
 
 fn timed_blocks(plan: &Value) -> Vec<Timed<'_>> {
-    let mut clock: BTreeMap<String, u32> = BTreeMap::new();
-    let mut out = Vec::new();
     let blocks = plan
         .get("blocks")
         .and_then(Value::as_array)
         .map_or(&[][..], Vec::as_slice);
-    for block in blocks {
-        let (Some(date), Some(minutes)) = (
-            text(block, "date"),
-            block.get("minutes").and_then(Value::as_u64),
-        ) else {
-            continue;
-        };
-        let start = *clock.entry(date.clone()).or_insert(18 * 60);
-        let end = start + minutes as u32;
-        let pause = block
-            .get("break_after")
+    let mins = |b: &Value, k: &str| {
+        b.get(k)
             .and_then(Value::as_u64)
-            .unwrap_or(0) as u32;
+            .map_or(0, |m| m.min(24 * 60) as u32)
+    };
+    let parsed: Vec<(String, u32, u32, &Value)> = blocks
+        .iter()
+        .filter_map(|b| {
+            b.get("minutes").and_then(Value::as_u64)?;
+            Some((
+                text(b, "date")?,
+                mins(b, "minutes"),
+                mins(b, "break_after"),
+                b,
+            ))
+        })
+        .collect();
+    // A long day starts earlier so its last block still ends before midnight.
+    let mut length: BTreeMap<String, u32> = BTreeMap::new();
+    let mut last_pause: BTreeMap<String, u32> = BTreeMap::new();
+    for (date, minutes, pause, _) in &parsed {
+        *length.entry(date.clone()).or_default() += minutes + pause;
+        last_pause.insert(date.clone(), *pause);
+    }
+    let mut clock: BTreeMap<String, u32> = BTreeMap::new();
+    let mut out = Vec::new();
+    for (date, minutes, pause, block) in parsed {
+        let day = length[date.as_str()].saturating_sub(last_pause[date.as_str()]);
+        let first = (24 * 60 - 1u32).saturating_sub(day).min(18 * 60);
+        let start = *clock.entry(date.clone()).or_insert(first);
+        let end = start + minutes;
         clock.insert(date.clone(), end + pause);
         out.push(Timed {
             date,
@@ -969,6 +988,13 @@ pub fn project(
     let stamp = format_stamp(now_ms);
 
     for (rel, content) in &rendered.files {
+        // Event data reaches these names; never write outside the projection shapes.
+        if !is_projection_path(rel) {
+            report
+                .warnings
+                .push(format!("skipped unsafe projection path: {rel}"));
+            continue;
+        }
         let path = rel_to_path(root, rel);
         let new_hash = content_hash(content.as_bytes());
         match fs::read(&path) {
@@ -1136,6 +1162,44 @@ mod tests {
         ] {
             assert!(!is_slug(bad), "{bad}");
         }
+    }
+
+    #[test]
+    fn long_days_end_before_midnight() {
+        let block = |d: &str| serde_json::json!({"date": d, "minutes": 60, "break_after": 10});
+        let mut blocks = vec![block("2026-11-28"); 8];
+        blocks.push(block("2026-11-29"));
+        let plan = serde_json::json!({ "blocks": blocks });
+        let timed = timed_blocks(&plan);
+        let long: Vec<_> = timed.iter().filter(|t| t.date == "2026-11-28").collect();
+        assert!(long.windows(2).all(|w| w[0].end <= w[1].start));
+        assert!(long.last().unwrap().end < 24 * 60);
+        let short = timed.iter().find(|t| t.date == "2026-11-29").unwrap();
+        assert_eq!(short.start, 18 * 60, "short days keep the 18:00 start");
+    }
+
+    #[test]
+    fn projection_paths_stay_inside_the_workspace() {
+        assert!(is_projection_path("sessions/SCRIPT_2026-11-24_gst-1.md"));
+        for bad in [
+            "sessions/SCRIPT_2026-11-24/../../../x_u.md",
+            "sessions/SESSION_..\\..\\x.md",
+            "sessions/SCRIPT_C:\\x.md",
+        ] {
+            assert!(!is_projection_path(bad), "{bad}");
+        }
+        let dir = std::env::temp_dir().join(format!("lucubra-proj-{}", ulid::Ulid::new()));
+        let root = dir.join("ws");
+        fs::create_dir_all(root.join(".lucubra")).unwrap();
+        let mut rendered = Rendered::default();
+        rendered.files.insert(
+            "sessions/SCRIPT_2026-11-24/../../../x_u.md".into(),
+            "x".into(),
+        );
+        let report = project(&root, "d-test", &rendered, 0, &mut |_| Ok(())).unwrap();
+        assert!(!dir.join("x_u.md").exists());
+        assert!(report.warnings.iter().any(|w| w.contains("unsafe")));
+        let _ = fs::remove_dir_all(&dir);
     }
 
     #[test]

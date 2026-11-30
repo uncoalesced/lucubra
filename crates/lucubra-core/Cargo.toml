@@ -18,6 +18,8 @@ unicode-normalization.workspace = true
 fsrs.workspace = true
 zip.workspace = true
 toml.workspace = true
+# Already in the tree via rmcp; needed for the local date.
+chrono.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true

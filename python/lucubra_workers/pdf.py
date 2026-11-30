@@ -11,6 +11,7 @@ Ruled tables detected by ``pdfplumber`` are appended as Markdown tables.
 from __future__ import annotations
 
 import os
+import time
 from importlib import metadata
 from typing import Any
 
@@ -28,6 +29,9 @@ VISION_MIN_CHARS = 40
 MAX_FILE_BYTES = 1 << 30
 MAX_TEXT_BYTES = 64 << 20
 DEFAULT_LONG_EDGE = 1600
+# Table detection is slow (pdfplumber); stop well inside the 120 s worker timeout
+# so a long PDF still returns its text.
+TABLE_BUDGET_S = 45.0
 
 
 def _extractor() -> str:
@@ -67,7 +71,7 @@ def _table_markdown(rows: list[list[str | None]]) -> str:
     return "\n".join(lines)
 
 
-def _extract_tables_by_page(path: str) -> dict[int, str]:
+def _extract_tables_by_page(path: str, budget_s: float = TABLE_BUDGET_S) -> dict[int, str]:
     try:
         import pdfplumber
     except ImportError:
@@ -76,7 +80,10 @@ def _extract_tables_by_page(path: str) -> dict[int, str]:
     tables_by_page: dict[int, str] = {}
     try:
         with pdfplumber.open(path) as plumber_pdf:
+            deadline = time.monotonic() + budget_s
             for index, page in enumerate(plumber_pdf.pages, start=1):
+                if time.monotonic() > deadline:
+                    break
                 raw_tables = page.extract_tables() or []
                 rendered = [md for tbl in raw_tables if (md := _table_markdown(tbl))]
                 if rendered:

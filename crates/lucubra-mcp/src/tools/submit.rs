@@ -760,6 +760,9 @@ pub fn execute(
             let index = open_index(ctx.ws).ok();
             let (mut created, mut retry, mut dropped) = (Vec::new(), Vec::new(), Vec::new());
 
+            // Check every item before writing any, so a bad item never leaves
+            // earlier ones stored (a retry would then create them twice).
+            let mut checked = Vec::with_capacity(items.len());
             for (idx, item) in items.iter().enumerate() {
                 let obj = check_item_shape(idx, item, mode)?;
                 let is_solution = obj.get("solution").and_then(Value::as_bool) == Some(true)
@@ -786,7 +789,10 @@ pub fn execute(
                         ));
                     }
                 }
+                checked.push((idx, obj, sources));
+            }
 
+            for (idx, obj, sources) in checked {
                 let key = obj
                     .get("retry_of")
                     .and_then(Value::as_str)

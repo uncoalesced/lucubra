@@ -80,6 +80,8 @@ const WRITE_TOOLS: &[&str] = &[
     "lucubra_plan",
     "lucubra_session",
     "lucubra_practice",
+    // Writes exports/, packs/ and dashboard/ files and logs export events.
+    "lucubra_export",
 ];
 
 impl LucubraServer {

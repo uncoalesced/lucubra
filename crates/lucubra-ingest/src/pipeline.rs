@@ -276,8 +276,10 @@ pub fn extract_pending_with_options(
         let retry_tool = status == "pending"
             && code == Some("tool_missing")
             && missing_tool.is_some_and(|t| opts.tools.has(t));
+        // Transient failures (sleep, antivirus stall) get another try each ingest.
+        let retry_transient = matches!(code, Some("timeout" | "worker_crashed"));
 
-        if matches!(status, "failed" | "pending") && !retry_tool {
+        if matches!(status, "failed" | "pending") && !retry_tool && !retry_transient {
             report.held += 1;
             continue;
         }

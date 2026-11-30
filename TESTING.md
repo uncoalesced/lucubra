@@ -64,8 +64,6 @@ Use one conversation for steps 2 to 8. Copy the prompts as written. Write down t
 
 Optional if time allows: scanned material. Ask the assistant to read a photographed page that has no text. Lucubra renders such pages to images, and the assistant is expected to transcribe them and save the result. Record whether your host could read the image, how long it took, and whether your plan's usage limit stopped it.
 
-Some features are still being built in this beta. A tool that returns `"code": "not_implemented"` is expected for features such as layout approval and moves. Note it, but it is not a host failure.
-
 ## What to record
 
 For every run, whether it passed or failed:

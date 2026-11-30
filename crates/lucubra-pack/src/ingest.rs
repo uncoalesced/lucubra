@@ -7,7 +7,6 @@
 //! file's full text and dropped with a reason when the quote is not there.
 
 use std::fs;
-use std::time::{SystemTime, UNIX_EPOCH};
 
 use lucubra_core::domain::ITEM_TYPES;
 use lucubra_core::planner::days_from_iso;
@@ -71,9 +70,7 @@ impl Outcome {
 }
 
 fn today() -> i64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_or(0, |d| d.as_secs() as i64 / 86_400)
+    lucubra_core::planner::today_local()
 }
 
 fn text<'a>(m: &'a Map<String, Value>, k: &str) -> Option<&'a str> {

@@ -83,9 +83,7 @@ fn ws_err(e: lucubra_core::Error) -> ToolError {
 fn next_proposal(state: &State) -> Option<String> {
     use lucubra_core::planner::{PlannerConfig, schedule, work_items};
     let cfg = PlannerConfig::default();
-    let days = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_secs() / 86_400) as i64;
+    let days = lucubra_core::planner::today_local();
     let domain = state
         .get(col::PROFILE, "programme")
         .and_then(Value::as_str)

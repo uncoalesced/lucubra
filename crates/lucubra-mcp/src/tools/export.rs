@@ -407,11 +407,7 @@ fn mock_test(
     };
     let paper = mock::build(&state, subject, count as usize, minutes as u32).map_err(bad)?;
     let mock_id = format!("mt_{}", ulid::Ulid::new().to_string().to_lowercase());
-    let days = (std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0)
-        / 86_400) as i64;
+    let days = lucubra_core::planner::today_local();
     let date = lucubra_core::planner::iso_from_days(days);
     let root = ctx.ws.root();
     let mut stem = format!("MOCK_{date}_{subject}");

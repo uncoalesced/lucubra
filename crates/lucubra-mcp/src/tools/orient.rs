@@ -315,6 +315,10 @@ pub fn execute(
         warnings,
         per_call_limit: limits.orient_limit,
         suppress_wrap_up: false,
-        active_session_override: None,
+        // Recovery just ended the session this server was tracking: forget it.
+        active_session_override: ctx
+            .active_session_id
+            .filter(|sid| recovered.iter().any(|r| r == sid))
+            .map(|_| None),
     })
 }

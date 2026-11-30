@@ -397,3 +397,35 @@ async fn s39_planning_off_gives_in_session_sequencing_only() {
     assert!(!err, "{next}");
     assert_eq!(next["data"]["study_now"]["subject"], "statistics");
 }
+
+#[tokio::test]
+async fn recovered_session_is_forgotten_by_the_running_server() {
+    let (_root, _d, ws) = fixture();
+    seed(&ws, "statistics", 2, 20, 10);
+    let three_hours_ago = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_millis() as u64
+        - 3 * 60 * 60 * 1000;
+    // This server starts the session itself, then the student goes idle.
+    let s = server(ws.with_clock(FixedClock(three_hours_ago))).await;
+    let (_, first) = call(
+        &s,
+        "lucubra_session",
+        json!({"action": "start", "units": ["statistics/u0"]}),
+    )
+    .await;
+    assert_eq!(first["ok"], true, "{first}");
+    let (_, orient) = call(&s, "lucubra_orient", json!({})).await;
+    assert!(
+        orient["data"]["interrupted_session"].is_object(),
+        "{orient}"
+    );
+    let (_, again) = call(
+        &s,
+        "lucubra_session",
+        json!({"action": "start", "units": ["statistics/u1"]}),
+    )
+    .await;
+    assert_eq!(again["ok"], true, "{again}");
+}

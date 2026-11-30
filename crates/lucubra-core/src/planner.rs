@@ -32,6 +32,8 @@ pub struct PlannerConfig {
     pub block_max: u32,
     /// Long break after every fourth block.
     pub long_break: u32,
+    /// Short break after other blocks; `None` is a fifth of the block.
+    pub short_break: Option<u32>,
     /// Idle time after which an open session is closed as recovered.
     pub recovery_idle_ms: u64,
     /// Priority multiplier for units with no exam (spare capacity only).
@@ -50,10 +52,18 @@ impl Default for PlannerConfig {
             block_min: 15,
             block_max: 50,
             long_break: 20,
+            short_break: None,
             recovery_idle_ms: 2 * 60 * 60 * 1000,
             no_exam_weight: 0.05,
         }
     }
+}
+
+/// Today in the student's local time zone, as days since 1970-01-01.
+/// A session at 01:00 in India belongs to that local day, not the UTC one.
+pub fn today_local() -> i64 {
+    use chrono::Datelike;
+    i64::from(chrono::Local::now().date_naive().num_days_from_ce()) - 719_163
 }
 
 /// Days since 1970-01-01 for an ISO `YYYY-MM-DD` date.
@@ -285,7 +295,8 @@ pub fn schedule(
             let break_after = if blocks_today.is_multiple_of(4) {
                 cfg.long_break
             } else {
-                (f64::from(minutes) / 5.0).round() as u32
+                cfg.short_break
+                    .unwrap_or_else(|| (f64::from(minutes) / 5.0).round() as u32)
             };
             run.push(items[i].subject.clone());
             out.blocks.push(Block {
@@ -491,6 +502,15 @@ mod tests {
         for iso in ["1970-01-01", "2026-11-23", "2028-02-29", "2000-12-31"] {
             assert_eq!(iso_from_days(days_from_iso(iso).unwrap()), iso);
         }
+        let utc = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs() as i64
+            / 86_400;
+        assert!(
+            (today_local() - utc).abs() <= 1,
+            "local day is within a day of UTC"
+        );
         let a = days_from_iso("2026-11-24").unwrap();
         assert_eq!(a - days_from_iso("2026-11-23").unwrap(), 1);
         assert!(days_from_iso("2026-13-01").is_none());
@@ -534,6 +554,25 @@ mod tests {
             assert!(!(same_day && run && other_left), "{w:?}");
         }
         assert!(plan.blocks.iter().any(|b| b.subject == "b" && b.day >= 3));
+    }
+
+    #[test]
+    fn planner_uses_the_students_block_and_break_lengths() {
+        let cfg = PlannerConfig {
+            block_min: 40,
+            block_max: 40,
+            short_break: Some(7),
+            ..PlannerConfig::default()
+        };
+        let items = [item("a", "u1", Some(5), 600), item("b", "u1", Some(5), 600)];
+        let plan = schedule(&cfg, &items, &[300; 3], 160);
+        assert!(
+            plan.blocks.iter().all(|b| b.minutes == 40),
+            "{:?}",
+            plan.blocks
+        );
+        let first = plan.blocks.iter().find(|b| b.day == 0).unwrap();
+        assert_eq!(first.break_after, 7);
     }
 
     #[test]
