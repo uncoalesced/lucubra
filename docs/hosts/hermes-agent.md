@@ -6,7 +6,7 @@
 | Mode | Engine (local MCP server). Reachable from a phone through Hermes's messaging gateway |
 | Default budget tier | Free |
 | Elicitation forms | Form mode supported by the host |
-| Live-host status | Not verified on a live host |
+| Tested on the real app | Not yet. If you try it, please send a report |
 
 Hermes Agent is free software from Nous Research. It runs on Linux, macOS, WSL2, native Windows and Android (Termux). Its messaging gateway (Telegram, WhatsApp, Discord, Signal and others) lets a phone talk to a Hermes instance running on your computer, which is the only phone route to Lucubra's Engine mode found so far. Hermes also reads `AGENTS.md` automatically.
 
@@ -23,8 +23,6 @@ mcp_servers:
   lucubra:
     command: "C:\\path\\to\\lucubra.exe"
     args: ["mcp", "-w", "C:\\Users\\you\\Documents\\Study"]
-    env:
-      LUCUBRA_PYTHON: "C:\\path\\to\\python.exe"
 ```
 
 macOS, Linux or WSL2:
@@ -36,7 +34,7 @@ mcp_servers:
     args: ["mcp", "-w", "/path/to/Study"]
 ```
 
-Fields for a stdio server are `command`, `args`, `env`, optional `cwd`, `enabled` (set to `false` to skip the server) and `tools.include` or `tools.exclude` to filter tools. The key names were checked against the Hermes documentation on 2026-11-23. In double-quoted YAML a Windows path needs doubled backslashes, or use single quotes with single backslashes. `LUCUBRA_PYTHON` is only needed when the executable is a launcher separate from its interpreter, as after `uv tool install` on Windows ([troubleshooting](../troubleshooting.md#python-worker-not-found)).
+Fields for a stdio server are `command`, `args`, `env`, optional `cwd`, `enabled` (set to `false` to skip the server) and `tools.include` or `tools.exclude` to filter tools. The settings match the Hermes documentation as of 23 November 2026. In double-quoted YAML a Windows path needs doubled backslashes, or use single quotes with single backslashes. You don't need an `env` block for a normal `uv tool install`. Add one only for the cases in [troubleshooting](../troubleshooting.md#python-worker-not-found), and never paste a placeholder path into it.
 
 From WSL2, `command` must be a Linux path. A Windows `lucubra.exe` can be started from WSL2 but then `-w` must be a Windows path. Keep both on the same side.
 
