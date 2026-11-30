@@ -7,7 +7,7 @@
 | Default budget tier | Paid |
 | Elicitation forms | Supported by the host; Lucubra uses them when the host declares support |
 | Pointer file | `CLAUDE.md` is written for this host |
-| Live-host status | Not verified on a live host. The server side was verified by a scripted stdio client that announces itself as `claude-code` |
+| Tested on the real app | Not yet. Lucubra's side was checked with a script that connects the way the app does, as `claude-code` |
 
 Claude Code is a coding surface. It works with Lucubra but is not the main target audience.
 
@@ -34,12 +34,12 @@ claude mcp add --transport stdio --scope user lucubra -- C:\path\to\lucubra.exe 
 - To pass an environment variable, add `--env KEY=value` before the name but not directly in front of it. Put `--transport stdio` between them:
 
 ```sh
-claude mcp add --env LUCUBRA_PYTHON=/path/to/python --transport stdio --scope user lucubra -- /path/to/lucubra mcp -w /path/to/Study
+claude mcp add --env LUCUBRA_DATA_DIR=/path/to/data --transport stdio --scope user lucubra -- /path/to/lucubra mcp -w /path/to/Study
 ```
 
 ### With the Claude Code plugin
 
-The repository carries a plugin package in `packaging/claude-code-plugin`. Its `.mcp.json` runs `uvx --prerelease allow lucubra mcp` without a `-w` argument, so the study folder is the folder Claude Code was started in. Start Claude Code from a workspace that has already been initialised with `lucubra init`. The plugin was not installed for this guide, so this route is Not verified on a live host.
+The repository carries a plugin package in `packaging/claude-code-plugin`. Its `.mcp.json` runs `uvx --prerelease allow lucubra mcp` without a `-w` argument, so the study folder is the folder Claude Code was started in. Start Claude Code from a workspace that has already been initialised with `lucubra init`. The plugin was not installed for this guide, so this route is Nobody has tried this on the real app yet, so a report either way helps.
 
 ### With a .mcp.json file
 
@@ -50,10 +50,7 @@ Place `.mcp.json` in the project root:
   "mcpServers": {
     "lucubra": {
       "command": "/path/to/lucubra",
-      "args": ["mcp", "-w", "/path/to/Study"],
-      "env": {
-        "LUCUBRA_PYTHON": "/path/to/python"
-      }
+      "args": ["mcp", "-w", "/path/to/Study"]
     }
   }
 }
@@ -61,7 +58,7 @@ Place `.mcp.json` in the project root:
 
 On Windows write paths as `C:\\Users\\you\\...` or with forward slashes. Claude Code asks you to approve project-scoped servers the first time it sees them. `claude mcp reset-project-choices` clears those answers.
 
-Key names and flags were checked against the current Claude Code documentation on 2026-11-23. Not run on a live host. `LUCUBRA_PYTHON` is only needed when the executable is a launcher separate from its interpreter, as after `uv tool install` on Windows ([troubleshooting](../troubleshooting.md#python-worker-not-found)).
+The settings match the Claude Code documentation as of 23 November 2026. You don't need an `env` block for a normal `uv tool install`. Add one only for the cases in [troubleshooting](../troubleshooting.md#python-worker-not-found), and never paste a placeholder path into it.
 
 ## Verify the connection
 
