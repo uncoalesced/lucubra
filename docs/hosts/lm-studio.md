@@ -7,7 +7,7 @@
 | Default budget tier | Local |
 | Elicitation forms | Not documented by the host; onboarding questions are asked in conversation |
 | Minimum host version | 0.3.17 (build 10), the first version with MCP support |
-| Live-host status | Not verified on a live host. The server side was verified by a scripted stdio client that announces itself as `lm-studio` |
+| Tested on the real app | Not yet. Lucubra's side was checked with a script that connects the way the app does, as `lm-studio` |
 
 With a local model, nothing Lucubra reads leaves your computer. If you pick a cloud model inside LM Studio, the material goes to that provider like any other host.
 
@@ -28,10 +28,7 @@ The file is normally `~/.lmstudio/mcp.json` (Windows: `%USERPROFILE%\.lmstudio\m
   "mcpServers": {
     "lucubra": {
       "command": "C:\\path\\to\\lucubra.exe",
-      "args": ["mcp", "-w", "C:\\Users\\you\\Documents\\Study"],
-      "env": {
-        "LUCUBRA_PYTHON": "C:\\path\\to\\python.exe"
-      }
+      "args": ["mcp", "-w", "C:\\Users\\you\\Documents\\Study"]
     }
   }
 }
@@ -50,7 +47,7 @@ macOS or Linux:
 }
 ```
 
-If the file already has an `mcpServers` object, copy only the `"lucubra": { ... }` entry into it. The stdio form with `command`, `args` and `env` was not shown on the LM Studio documentation page, which only documents a remote server; it follows the Cursor convention that the page names. Not verified on a live host. `LUCUBRA_PYTHON` is only needed when the executable is a launcher separate from its interpreter, as after `uv tool install` on Windows ([troubleshooting](../troubleshooting.md#python-worker-not-found)).
+If the file already has an `mcpServers` object, copy only the `"lucubra": { ... }` entry into it. The stdio form with `command`, `args` and `env` was not shown on the LM Studio documentation page, which only documents a remote server; it follows the Cursor convention that the page names. Nobody has tried this on the real app yet, so a report either way helps. You don't need an `env` block for a normal `uv tool install`. Add one only for the cases in [troubleshooting](../troubleshooting.md#python-worker-not-found), and never paste a placeholder path into it.
 
 ## Verify the connection
 
