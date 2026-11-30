@@ -45,6 +45,70 @@ Use one conversation for steps 2 to 8. Copy the prompts as written, and note how
 
 If you have time: ask the assistant to read a photographed page with no text on it. Lucubra renders it to an image, and the assistant should transcribe it and save the result. Note whether your app could read the image, how long it took, and whether your plan's usage limit got in the way.
 
+## Testing with an AI agent
+
+A coding agent (Claude Code, Codex, Cursor and so on) can do most of a test pass for you, front to back. It can't click around inside your AI app, though, so the conversation steps of the script above stay with you. The split looks like this:
+
+| Part | Who | What it covers |
+|---|---|---|
+| A. Setup | Agent | Getting-started steps 1 to 6, with every check |
+| B. Server test | Agent | `scripts/smoke_install.py --full`: a whole study journey against the installed `lucubra`, the same calls an AI app makes |
+| C. Developer tests | Agent, optional | The full Rust and Python test suites. Only for contributors; needs the Rust toolchain |
+| D. In-app steps | You | Steps 2 to 8 of the 20-minute script, in your AI app |
+
+Part B builds its own small study folder in a temporary directory: a Markdown note and a real PDF. It never touches your notes. Then it checks, in order:
+
+- the Python workers are found
+- both files are indexed and searchable
+- the server lists 11 tools and 5 prompts, and `lucubra_orient` names your app
+- search and read work over MCP
+- onboarding, classification, a 7-day plan and accepting it, which writes the study scripts and the calendar file
+- a practice question and its grading
+- a study session from start to end, including the handoff file and the dashboard
+- a clean event log at the end
+
+It stops at the first check that fails and prints what it got instead.
+
+Paste this into the agent, with your folder and app filled in:
+
+```text
+Run a full beta test of Lucubra (https://github.com/uncoalesced/lucubra) on
+this computer and report back.
+Study folder: <FULL PATH TO MY STUDY FOLDER>
+AI app: <e.g. Claude Desktop> on plan <e.g. Free>
+
+Part A - setup. Follow docs/getting-started.md steps 1 to 6 exactly.
+After each step, run its check and show me the real output. If a check
+fails, stop and tell me; don't work around it.
+
+Part B - server test. Clone the repository (or download it as a zip) into a
+temporary folder, then from inside it run:
+    uv run --no-project python scripts/smoke_install.py --full
+It uses the `lucubra` on PATH and its own temporary study folder. Show me its
+whole output. Every line must start with "ok"; the last line must be
+"full journey ok". If it prints FAIL, stop and show me that part.
+
+Part C - only if I say "include developer tests": in the cloned repository run
+    uv sync --locked
+    cargo test --workspace --no-fail-fast
+    uv run pytest
+and give me the pass and fail counts. On Windows, if only the `corpus` test
+fails with "landed outside notes/", set TMP and TEMP to the long form of the
+temp folder (no "~1" in the path) and run it again.
+
+Rules:
+- Don't edit Lucubra's code, docs or tests, and don't change my study files.
+- In the AI app's config add only the "lucubra" entry, after backing the file up.
+- Use full absolute paths everywhere.
+- Don't file GitHub issues yourself.
+
+At the end, fill in the "What to record" table from TESTING.md with what you
+saw (leave the in-app rows empty), and list steps 2 to 8 of "The 20-minute
+script" for me to do myself in the AI app after a full restart.
+```
+
+When the agent finishes, restart your AI app, run steps 2 to 8 yourself, fill in the rows the agent left empty, and file the report. Say in the report that an agent did parts A to C.
+
 ## What to record
 
 For every run, passed or failed:
