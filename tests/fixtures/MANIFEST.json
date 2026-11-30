@@ -31,8 +31,8 @@
     {
       "path": "classify/ambiguous-01.pdf",
       "format": "pdf",
-      "sha256": "50e63e9cd28c239b8b73116ec612e64a3e013ff8fbe80c4ef1bcaaa738fe2f41",
-      "bytes": 1562,
+      "sha256": "59caaa8eb9399f783848c4f39ddeb64a4a117b02d3dbd5291a5d7f21f03b4130",
+      "bytes": 1599,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -50,8 +50,8 @@
     {
       "path": "classify/ambiguous-02.pdf",
       "format": "pdf",
-      "sha256": "0803d1deabbb5e38f410fba978cc9db984cc19ff279481e16133a7802049f6d2",
-      "bytes": 1563,
+      "sha256": "95691e96257ee9e3ae7716f524991af369f535f09eb978d258c1f494d1bb5e48",
+      "bytes": 1600,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -69,8 +69,8 @@
     {
       "path": "classify/chem210-note-01.pdf",
       "format": "pdf",
-      "sha256": "f1df9d74e9868017bced56364e93719301fb4a7578ff6682f33ef40ec3b57973",
-      "bytes": 1557,
+      "sha256": "935a98d2e139d2be6ac71cdcfa0f740ae7fe0b6a05414c59bbbd27e97e98ef07",
+      "bytes": 1594,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -88,8 +88,8 @@
     {
       "path": "classify/chem210-note-04.pdf",
       "format": "pdf",
-      "sha256": "4895754423ef97369e74ece8f9d3a5a5779585e8ae845f4b8da75c9a7d0e8c4b",
-      "bytes": 1557,
+      "sha256": "d24416f190dcef5b46f1c7d5dc14215c26affb8fe83c14025357954dfc249fe4",
+      "bytes": 1594,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -107,8 +107,8 @@
     {
       "path": "classify/chem210-note-07.pdf",
       "format": "pdf",
-      "sha256": "a687170d648fc4f71b014b657fb148a16472ba38bb0fe3a84db2bb79e7b24f77",
-      "bytes": 1557,
+      "sha256": "fc9bda9f074855ed7635dde19e234960dea1e2dc6805c511857ca58940b02c59",
+      "bytes": 1594,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -126,8 +126,8 @@
     {
       "path": "classify/chem210-note-10.pdf",
       "format": "pdf",
-      "sha256": "3edaa30ee8804e8cf68d57fd8ff0c3969dfedf488f298b1e2ba840c990daf802",
-      "bytes": 1558,
+      "sha256": "06d7e419e21fa3f71e99dd1d012727214cc02f6899c93219e0de25772b8985e2",
+      "bytes": 1595,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -145,8 +145,8 @@
     {
       "path": "classify/cs302-note-01.pdf",
       "format": "pdf",
-      "sha256": "fd162066d8a836e4772578e0d72d41525c59df17b13dec765561c00355dffe49",
-      "bytes": 1556,
+      "sha256": "ab2daec1821a400364b93685276432db2aaf68bdd36aae546f462c21b569779c",
+      "bytes": 1593,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -164,8 +164,8 @@
     {
       "path": "classify/cs302-note-04.pdf",
       "format": "pdf",
-      "sha256": "562a1552c84970d717409de9d412674ea4641076da801820793ec7f247c203cf",
-      "bytes": 1556,
+      "sha256": "b71d8aee5963f075e41db073bdd7f2ea06648108fe62f7c06d6d0b673d17cde0",
+      "bytes": 1593,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -183,8 +183,8 @@
     {
       "path": "classify/cs302-note-07.pdf",
       "format": "pdf",
-      "sha256": "64a2805173025388317086ab7dd43a1267d03ff692fca0f3a6b96d24f59e2cbc",
-      "bytes": 1556,
+      "sha256": "85c1b48a4f08ab710059a0530d15bc17b55da3146a735d17577822d3f8a717ef",
+      "bytes": 1593,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -202,8 +202,8 @@
     {
       "path": "classify/econ104-note-01.pdf",
       "format": "pdf",
-      "sha256": "c68273c055fd0e91a4b5c649ca49795c4c8167bd8cf69fe69b62c5d355eb7343",
-      "bytes": 1546,
+      "sha256": "ba5b38275fce1ae951f3b6f9084564e85f7da75bf4e3ec585221e43763cf07ec",
+      "bytes": 1583,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -221,8 +221,8 @@
     {
       "path": "classify/econ104-note-04.pdf",
       "format": "pdf",
-      "sha256": "1adff5e4e1823a2ea5b4e231115332bd132a14b7346c2dc297b5434c828a5b8f",
-      "bytes": 1546,
+      "sha256": "6fec979707850c58a399c6fca430080382358aae7e82296ef747e38aecf3638f",
+      "bytes": 1583,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -240,8 +240,8 @@
     {
       "path": "classify/econ104-note-07.pdf",
       "format": "pdf",
-      "sha256": "ead7be9cd62c572a147a7d167576d2c8c0da7dbf9c79b30758ad5d3aa0123172",
-      "bytes": 1546,
+      "sha256": "ff0049f58c1a7acf3cf6e9966f4d1349c00c1ca886a8225694481610f89d29f0",
+      "bytes": 1583,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -259,8 +259,8 @@
     {
       "path": "classify/econ104-note-10.pdf",
       "format": "pdf",
-      "sha256": "49fee226334d0c83dc09e90f43c767979af971406f558afe2073e7fe88edc6e3",
-      "bytes": 1547,
+      "sha256": "7fc525439aa57839420e6676481b1080e42bd8befc1a5bd9e77ecc6352e46065",
+      "bytes": 1584,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -278,8 +278,8 @@
     {
       "path": "classify/handout-02.pdf",
       "format": "pdf",
-      "sha256": "b93ba076631e83a7da3d2640937516268edae00068d190698dd117fe6a55e071",
-      "bytes": 1547,
+      "sha256": "d644e54134044b9004c6074278826fdbfcb1089b89b93441b0624cbcb18af5cf",
+      "bytes": 1584,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -297,8 +297,8 @@
     {
       "path": "classify/handout-05.pdf",
       "format": "pdf",
-      "sha256": "b93ba076631e83a7da3d2640937516268edae00068d190698dd117fe6a55e071",
-      "bytes": 1547,
+      "sha256": "d644e54134044b9004c6074278826fdbfcb1089b89b93441b0624cbcb18af5cf",
+      "bytes": 1584,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -316,8 +316,8 @@
     {
       "path": "classify/handout-08.pdf",
       "format": "pdf",
-      "sha256": "b93ba076631e83a7da3d2640937516268edae00068d190698dd117fe6a55e071",
-      "bytes": 1547,
+      "sha256": "d644e54134044b9004c6074278826fdbfcb1089b89b93441b0624cbcb18af5cf",
+      "bytes": 1584,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -335,8 +335,8 @@
     {
       "path": "classify/handout-11.pdf",
       "format": "pdf",
-      "sha256": "47769f59d27ea0c172715be2e5f11488614e0df828ed1268ceff17e2b8cd06f6",
-      "bytes": 1549,
+      "sha256": "038359f930ed181f9300ecd8cf790c7e612708ba2d07f7083fe552720c5d6f63",
+      "bytes": 1586,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -354,8 +354,8 @@
     {
       "path": "classify/handout-14.pdf",
       "format": "pdf",
-      "sha256": "47769f59d27ea0c172715be2e5f11488614e0df828ed1268ceff17e2b8cd06f6",
-      "bytes": 1549,
+      "sha256": "038359f930ed181f9300ecd8cf790c7e612708ba2d07f7083fe552720c5d6f63",
+      "bytes": 1586,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -373,8 +373,8 @@
     {
       "path": "classify/handout-17.pdf",
       "format": "pdf",
-      "sha256": "47769f59d27ea0c172715be2e5f11488614e0df828ed1268ceff17e2b8cd06f6",
-      "bytes": 1549,
+      "sha256": "038359f930ed181f9300ecd8cf790c7e612708ba2d07f7083fe552720c5d6f63",
+      "bytes": 1586,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -392,8 +392,8 @@
     {
       "path": "classify/handout-20.pdf",
       "format": "pdf",
-      "sha256": "187c0c5048a63a968db950ae59eb599c2b266743cae0ec44d1dd8ce9f35d395f",
-      "bytes": 1543,
+      "sha256": "be03f60c26ddd2f40826a403323baeaf38f769e53108c98245830a3ce76771d4",
+      "bytes": 1580,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -411,8 +411,8 @@
     {
       "path": "classify/handout-23.pdf",
       "format": "pdf",
-      "sha256": "187c0c5048a63a968db950ae59eb599c2b266743cae0ec44d1dd8ce9f35d395f",
-      "bytes": 1543,
+      "sha256": "be03f60c26ddd2f40826a403323baeaf38f769e53108c98245830a3ce76771d4",
+      "bytes": 1580,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -430,8 +430,8 @@
     {
       "path": "classify/handout-26.pdf",
       "format": "pdf",
-      "sha256": "187c0c5048a63a968db950ae59eb599c2b266743cae0ec44d1dd8ce9f35d395f",
-      "bytes": 1543,
+      "sha256": "be03f60c26ddd2f40826a403323baeaf38f769e53108c98245830a3ce76771d4",
+      "bytes": 1580,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -449,8 +449,8 @@
     {
       "path": "classify/handout-30.pdf",
       "format": "pdf",
-      "sha256": "dbad8c878df866e3e1adc88e80f612c1175c17df6c4768a70c540d27374f4f5e",
-      "bytes": 1551,
+      "sha256": "66063ef89313916c6c817c85cac50eab7b86ef227a31ff2ca0a787d749f6999c",
+      "bytes": 1588,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -468,8 +468,8 @@
     {
       "path": "classify/handout-33.pdf",
       "format": "pdf",
-      "sha256": "dbad8c878df866e3e1adc88e80f612c1175c17df6c4768a70c540d27374f4f5e",
-      "bytes": 1551,
+      "sha256": "66063ef89313916c6c817c85cac50eab7b86ef227a31ff2ca0a787d749f6999c",
+      "bytes": 1588,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -487,8 +487,8 @@
     {
       "path": "classify/handout-36.pdf",
       "format": "pdf",
-      "sha256": "dbad8c878df866e3e1adc88e80f612c1175c17df6c4768a70c540d27374f4f5e",
-      "bytes": 1551,
+      "sha256": "66063ef89313916c6c817c85cac50eab7b86ef227a31ff2ca0a787d749f6999c",
+      "bytes": 1588,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -519,8 +519,8 @@
     {
       "path": "classify/reading-03.pdf",
       "format": "pdf",
-      "sha256": "2581e736f60d05dd0e2eceea01bd0f28d77170a358ac8c437a4fb4b201d8818d",
-      "bytes": 1535,
+      "sha256": "dc6259d72f720039811cb2d5639adcbcd5b1e78dc6ff2da3b1c14e87c43a982b",
+      "bytes": 1572,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -538,8 +538,8 @@
     {
       "path": "classify/reading-06.pdf",
       "format": "pdf",
-      "sha256": "4d6a5ac58d62c7b0ebb9e34c95099a0f7f62ebb25e9349a44ccb5f57c858bbc2",
-      "bytes": 1535,
+      "sha256": "7ba949d64d2f4b9d8b88a1bb30206c57dda5484c8a2ae4c03bf93eae27a9121b",
+      "bytes": 1572,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -557,8 +557,8 @@
     {
       "path": "classify/reading-09.pdf",
       "format": "pdf",
-      "sha256": "32cbb54362db359f947b91b1f537249a77a9145045f5239d5773bb68d8739c46",
-      "bytes": 1535,
+      "sha256": "5d0588fef58bcb6f19bd1a84753e06d4b50463e0828f41d672108959279df667",
+      "bytes": 1572,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -576,8 +576,8 @@
     {
       "path": "classify/reading-12.pdf",
       "format": "pdf",
-      "sha256": "e3d26fac913421676b2d2655b824d2bbbe5e53e512447affe0861811478c88a7",
-      "bytes": 1542,
+      "sha256": "93f4c9959730680294381faa148049aae6d4f19fc1863ed4febdd2a191f1118d",
+      "bytes": 1579,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -595,8 +595,8 @@
     {
       "path": "classify/reading-15.pdf",
       "format": "pdf",
-      "sha256": "1a0a7c6058c17da68c5024948769ecdcdfc846c5726bcfeedb15c5061592a442",
-      "bytes": 1542,
+      "sha256": "251e856beaa5e8977169ebc79726ba660b43ead061ae6d722c25ba676f90c362",
+      "bytes": 1579,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -614,8 +614,8 @@
     {
       "path": "classify/reading-18.pdf",
       "format": "pdf",
-      "sha256": "40013b748879e33928a59613a251ce5d43f98b011ab73089e2fc2b0ee99d3e86",
-      "bytes": 1542,
+      "sha256": "21f2df0709a68cc6153d1430beda79efb1d9250b06a34d54c4f1b24cbba484c6",
+      "bytes": 1579,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -633,8 +633,8 @@
     {
       "path": "classify/reading-21.pdf",
       "format": "pdf",
-      "sha256": "936439a7d92b70e5f26afbb4692f67c7f010d3f99e414ad581f2da277a0e12a5",
-      "bytes": 1541,
+      "sha256": "4755adba2553562f547f9472e4d1d7bc61cb269f65453d7dd7cd99bc5755ad67",
+      "bytes": 1578,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -652,8 +652,8 @@
     {
       "path": "classify/reading-24.pdf",
       "format": "pdf",
-      "sha256": "b52bac8218964267e7efa4dd2a8e5c4aacc4c7f283618cd92678353c466bb58d",
-      "bytes": 1541,
+      "sha256": "fab3e0e8732f90ab68aca85988a4d2705f23ea01f5f26d8fcb9514a503b02b2a",
+      "bytes": 1578,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -671,8 +671,8 @@
     {
       "path": "classify/reading-27.pdf",
       "format": "pdf",
-      "sha256": "aa8ca0f2fd7cd96d19c756aeaed132dc451c44e47a2cd1e44d9dd0576be03f0d",
-      "bytes": 1541,
+      "sha256": "1f0fe52687f5595b961c8741e98c7914b967a7e322d71f7973d14e2d2051d366",
+      "bytes": 1578,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -690,8 +690,8 @@
     {
       "path": "classify/reading-31.pdf",
       "format": "pdf",
-      "sha256": "f03d056f91befe68cb50f3f6038ddc3fc5656822f0f816bec624f774485d88fe",
-      "bytes": 1547,
+      "sha256": "5c9048419ddc1d16699b64bfcff2b73980ce503ba2c2228124e2c1c21e9ae97b",
+      "bytes": 1584,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -709,8 +709,8 @@
     {
       "path": "classify/reading-34.pdf",
       "format": "pdf",
-      "sha256": "0aa20a6cbb12b2db5a39c05fd18628d1c259c69bfd4fb3fde3d31bce4fa7bc9b",
-      "bytes": 1547,
+      "sha256": "3f660344d56d008f9b796bc550c41514de5f5d10435365a97cf297b23d228f3c",
+      "bytes": 1584,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -728,8 +728,8 @@
     {
       "path": "classify/reading-37.pdf",
       "format": "pdf",
-      "sha256": "ea950017cb6f48337a185e3cacc6661c59c483d0b2a59a90d23a0fba92d72867",
-      "bytes": 1547,
+      "sha256": "4411c07701069f632c699edfecbf1c34d36c8e6119d9126353790978e59c616b",
+      "bytes": 1584,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -747,8 +747,8 @@
     {
       "path": "classify/stat201-note-01.pdf",
       "format": "pdf",
-      "sha256": "31410a6a6f6aa3cf4446dd9f98375f7d65eb208e8c548d08e425300f686ccaf8",
-      "bytes": 1550,
+      "sha256": "7761c48120b106dd9336e017085ddc0a27ca24e78c7d69a9ab2ae8aa41f77e69",
+      "bytes": 1587,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -766,8 +766,8 @@
     {
       "path": "classify/stat201-note-04.pdf",
       "format": "pdf",
-      "sha256": "32a08bfab296d0dc459d536e81908768958166c554f597958afec671763c39c6",
-      "bytes": 1550,
+      "sha256": "f59508b98c1a889ffba7d92b95898ca71f5046bf44e8c002f2bd36ff8a640b57",
+      "bytes": 1587,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -785,8 +785,8 @@
     {
       "path": "classify/stat201-note-07.pdf",
       "format": "pdf",
-      "sha256": "538078dd1f570b03e6ba38241ce4cbdf08019f3482f6fe6ca288a20d60674c4e",
-      "bytes": 1550,
+      "sha256": "7b664e4741bb76c4ab5df21c6e31928b90b674b585c7bbb0a934b584b0e585a0",
+      "bytes": 1587,
       "stub": false,
       "generator": "scripts/fixtures/gen_classify.py",
       "scenarios": [
@@ -1052,8 +1052,8 @@
     {
       "path": "eda/rc.cir",
       "format": "spice",
-      "sha256": "f8a4fc48a2d967e39b5593e2ae0f9122f4d14ef7f30e7ccd9b7f6e86bf8c72d5",
-      "bytes": 141,
+      "sha256": "2b434f40e8d0ed8c478404059d001253864690385b606e47ee74622960459b59",
+      "bytes": 178,
       "stub": false,
       "generator": "scripts/fixtures/gen_eda.py",
       "scenarios": [
@@ -1152,8 +1152,8 @@
     {
       "path": "pdf/corrupt-truncated.pdf",
       "format": "pdf",
-      "sha256": "aab266cc182718ced12eac8e55004dc6fbb26d9eb49df73de00ed0298ac26b3f",
-      "bytes": 1858,
+      "sha256": "745b06dd4edada51fb840d2d74f5113f24409a9aa880b02e5bc56c8f807a3416",
+      "bytes": 1896,
       "stub": false,
       "generator": "scripts/fixtures/gen_pdf.py",
       "scenarios": [
@@ -1168,8 +1168,8 @@
     {
       "path": "pdf/encrypted.pdf",
       "format": "pdf",
-      "sha256": "68f7b9bf88fd32aa1f31bafabbcf064ee9d5591cb73fed6c113e483c394d152a",
-      "bytes": 1505,
+      "sha256": "d83ff1c9a4baec408ee825f8e797413ab4952421499fe26577ba1fce010522f2",
+      "bytes": 1542,
       "stub": false,
       "generator": "scripts/fixtures/gen_pdf.py",
       "scenarios": [
@@ -1184,8 +1184,8 @@
     {
       "path": "pdf/indic-hindi.pdf",
       "format": "pdf",
-      "sha256": "17a830d7d7d5b82a6c77f5cebd99dcda1e52a94bfdb1388c87e1e6c2e3bd408e",
-      "bytes": 2785,
+      "sha256": "84be3de1d5f422ede0f877736fa05c77bd84d13ac7ebc6f11b8bdc404fb26adc",
+      "bytes": 2822,
       "stub": false,
       "generator": "scripts/fixtures/gen_pdf.py",
       "scenarios": [
@@ -1212,8 +1212,8 @@
     {
       "path": "pdf/indic-kannada.pdf",
       "format": "pdf",
-      "sha256": "55aa70bb52813f64af8f1b67b39740e2aa2cb4033e8a950fcdec00810fe5bf70",
-      "bytes": 2817,
+      "sha256": "070519a4db49d9df6861a530e8e8ce8d442002f7e3677fe2bf6ab4d2a1b6fcdb",
+      "bytes": 2854,
       "stub": false,
       "generator": "scripts/fixtures/gen_pdf.py",
       "scenarios": [
@@ -1240,8 +1240,8 @@
     {
       "path": "pdf/indic-malayalam.pdf",
       "format": "pdf",
-      "sha256": "0bf46111919deb13142fa05a1ab513dd29350d018b90aa6b5c621f8a09e64243",
-      "bytes": 2855,
+      "sha256": "484c93895d67fe9f39bb766d8c7a13d37c96653a2cd47e5ab5900e1f5582a828",
+      "bytes": 2892,
       "stub": false,
       "generator": "scripts/fixtures/gen_pdf.py",
       "scenarios": [
@@ -1269,8 +1269,8 @@
     {
       "path": "pdf/mixed-threshold.pdf",
       "format": "pdf",
-      "sha256": "87413888d8b6a4ee80b16de63885bb9cce3cd9e4a2dc5e26b8fc485d9d07e650",
-      "bytes": 2346,
+      "sha256": "38c48a84b16fed64c68468a0fe49d7ef2420993409f75d7c4da17f44d3e2d192",
+      "bytes": 2383,
       "stub": false,
       "generator": "scripts/fixtures/gen_pdf.py",
       "scenarios": [
@@ -1296,8 +1296,8 @@
     {
       "path": "pdf/scanned-2pages.pdf",
       "format": "pdf",
-      "sha256": "adea8c321f1f94b78db26a425e077018b6c001f2e2e8577347bec61c393d43c2",
-      "bytes": 21596,
+      "sha256": "145db80fef45b0bb4cc69fd0c514b91768430bd36b33ab76fa058bd656da2ff5",
+      "bytes": 21633,
       "stub": false,
       "generator": "scripts/fixtures/gen_pdf.py",
       "scenarios": [
@@ -1320,8 +1320,8 @@
     {
       "path": "pdf/table.pdf",
       "format": "pdf",
-      "sha256": "9c00b488328af4cbeb6dd3fc3ab8bce674f77ff7e50553facf7684782071f199",
-      "bytes": 1808,
+      "sha256": "e73abc517c6094d9bcfc8985052394128b7af516efcd597b2b288ff04510dad0",
+      "bytes": 1845,
       "stub": false,
       "generator": "scripts/fixtures/gen_pdf.py",
       "scenarios": [
@@ -1345,8 +1345,8 @@
     {
       "path": "pdf/text-3pages.pdf",
       "format": "pdf",
-      "sha256": "312755a7c3dbec2a2c1983b9db6b1611098061dc7c5d62e56d6067327bd4e488",
-      "bytes": 3717,
+      "sha256": "6868857dcde3825bc27b2a9017e2d1c5d8659fb21c9cbf519b87b7aa123f2799",
+      "bytes": 3754,
       "stub": false,
       "generator": "scripts/fixtures/gen_pdf.py",
       "scenarios": [
@@ -1464,8 +1464,8 @@
     {
       "path": "text/Sample.java",
       "format": "code",
-      "sha256": "a63b333d267044eac967139103780477b7ef234c69870e8b5508f42fc227db46",
-      "bytes": 484,
+      "sha256": "b52d4c523b5bf51fb724bb0873ef7bf57af6b11a7b93666d5ab71527363fe1a7",
+      "bytes": 522,
       "stub": false,
       "generator": "scripts/fixtures/gen_text.py",
       "scenarios": [
@@ -1544,8 +1544,8 @@
     {
       "path": "text/notebook.ipynb",
       "format": "ipynb",
-      "sha256": "c7e6433047c3cdd9ccd074c70137558b9c6b912e8dbde17f7a33633352128a8a",
-      "bytes": 1559,
+      "sha256": "4eef7334bd20756a19733d85308c3564f9b0b6419208ea8dffb7d28c500df2c6",
+      "bytes": 1611,
       "stub": false,
       "generator": "scripts/fixtures/gen_text.py",
       "scenarios": [
@@ -1603,8 +1603,8 @@
     {
       "path": "text/page.html",
       "format": "html",
-      "sha256": "20565933dc4a9c0d175ff02a4cb167aba5e8f2276f70c8ad667aea6cf60f7c94",
-      "bytes": 338,
+      "sha256": "0486a688344a11ca95f82b4b908f5c4c0052393103ebef288d1d69554017976b",
+      "bytes": 382,
       "stub": false,
       "generator": "scripts/fixtures/gen_text.py",
       "scenarios": [
@@ -1641,8 +1641,8 @@
     {
       "path": "text/sample.c",
       "format": "code",
-      "sha256": "eefc4c70c27cffa9291a2c4cbd6ab49c2f1155ba65d950f723dcc0cede1baaba",
-      "bytes": 166,
+      "sha256": "1a40c76d1a0707a40e66184b9c79e075c280b341c91d255efd60cf2ec1cfaeb5",
+      "bytes": 207,
       "stub": false,
       "generator": "scripts/fixtures/gen_text.py",
       "scenarios": [
