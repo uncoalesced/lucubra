@@ -26,6 +26,10 @@ use crate::tier2::{extract_blend, extract_dwg};
 use crate::vision::render_pending_vision;
 use crate::worker::{DEFAULT_TIMEOUT, Reply, Supervisor};
 
+/// Timeouts or worker crashes after which a file is held instead of retried.
+/// A changed file has a new hash, so it starts again from zero.
+pub const MAX_TRANSIENT_FAILURES: usize = 3;
+
 /// Message for formats with no reader in v1 (D49).
 pub const UNSUPPORTED_STEPS: &str = "Revit and SketchUp files cannot be read. Export the model \
 to PDF, IFC, DWG or images and drop the export in inbox/.";
@@ -241,6 +245,16 @@ pub fn extract_pending_with_options(
     mut opts: ExtractOptions<'_>,
 ) -> Result<ExtractReport> {
     let replay = ws.replay()?;
+    // Timeouts and crashes logged per file, on any device: a file that fails
+    // this way every time stops being retried instead of slowing each ingest.
+    let mut transient_failures: BTreeMap<String, usize> = BTreeMap::new();
+    for e in replay.ordered.iter().filter(|e| e.kind == "file.failed") {
+        if matches!(str_of(&e.data, "code"), Some("timeout" | "worker_crashed"))
+            && let Some(hash) = str_of(&e.data, "hash")
+        {
+            *transient_failures.entry(hash.to_owned()).or_default() += 1;
+        }
+    }
     let state = replay.state;
     let mut observed = replay.max_hlc;
     let cache_dir = ws.cache_dir()?;
@@ -276,8 +290,10 @@ pub fn extract_pending_with_options(
         let retry_tool = status == "pending"
             && code == Some("tool_missing")
             && missing_tool.is_some_and(|t| opts.tools.has(t));
-        // Transient failures (sleep, antivirus stall) get another try each ingest.
-        let retry_transient = matches!(code, Some("timeout" | "worker_crashed"));
+        // Transient failures (sleep, antivirus stall) get another try on later
+        // ingests, until the file has failed this way MAX_TRANSIENT_FAILURES times.
+        let retry_transient = matches!(code, Some("timeout" | "worker_crashed"))
+            && transient_failures.get(&hash).copied().unwrap_or(0) < MAX_TRANSIENT_FAILURES;
 
         if matches!(status, "failed" | "pending") && !retry_tool && !retry_transient {
             report.held += 1;

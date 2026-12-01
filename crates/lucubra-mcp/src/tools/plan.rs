@@ -188,7 +188,7 @@ fn build(
     if let Some(url) = stored_url(ctx.ws) {
         match fetch_ics(&url) {
             Ok(ics) => {
-                intervals.extend(ics_intervals(&ics));
+                intervals.extend(ics_intervals(&ics, start + days as i64));
                 calendar = "ical";
             }
             Err(why) => warnings.push(format!("Calendar not read: {why}. {CALENDAR_FALLBACK}")),

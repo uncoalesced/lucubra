@@ -66,9 +66,28 @@ pub fn today_local() -> i64 {
     i64::from(chrono::Local::now().date_naive().num_days_from_ce()) - 719_163
 }
 
-/// Days since 1970-01-01 for an ISO `YYYY-MM-DD` date.
+/// The local day (days since 1970-01-01) of an RFC 3339 event timestamp, so
+/// work logged at 01:00 in India counts on that day, like [`today_local`].
+/// Falls back to the written date when the stamp does not parse.
+pub fn local_day_of(ts: &str) -> Option<i64> {
+    use chrono::Datelike;
+    match chrono::DateTime::parse_from_rfc3339(ts) {
+        Ok(t) => Some(
+            i64::from(
+                t.with_timezone(&chrono::Local)
+                    .date_naive()
+                    .num_days_from_ce(),
+            ) - 719_163,
+        ),
+        Err(_) => days_from_iso(ts),
+    }
+}
+
+/// Days since 1970-01-01 for an ISO `YYYY-MM-DD` date. Impossible dates such
+/// as 2026-02-31 are refused rather than rolled into the next month.
 pub fn days_from_iso(date: &str) -> Option<i64> {
-    let mut parts = date.get(..10)?.split('-');
+    let ymd = date.get(..10)?;
+    let mut parts = ymd.split('-');
     let y: i64 = parts.next()?.parse().ok()?;
     let m: i64 = parts.next()?.parse().ok()?;
     let d: i64 = parts.next()?.parse().ok()?;
@@ -81,7 +100,8 @@ pub fn days_from_iso(date: &str) -> Option<i64> {
     let yoe = y - era * 400;
     let doy = (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + d - 1;
     let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
-    Some(era * 146_097 + doe - 719_468)
+    let days = era * 146_097 + doe - 719_468;
+    (iso_from_days(days) == ymd).then_some(days)
 }
 
 /// ISO `YYYY-MM-DD` for days since 1970-01-01.
@@ -514,6 +534,33 @@ mod tests {
         let a = days_from_iso("2026-11-24").unwrap();
         assert_eq!(a - days_from_iso("2026-11-23").unwrap(), 1);
         assert!(days_from_iso("2026-13-01").is_none());
+        for impossible in ["2026-02-31", "2026-04-31", "2026-02-29", "2026-1-5xxxx"] {
+            assert!(days_from_iso(impossible).is_none(), "{impossible} accepted");
+        }
+        assert!(days_from_iso("2024-02-29").is_some(), "leap day refused");
+        assert!(
+            days_from_iso("2026-11-24T09:00:00Z").is_some(),
+            "timestamp prefix refused"
+        );
+    }
+
+    #[test]
+    fn local_day_of_matches_today_local() {
+        let now = crate::event::format_ts(
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_millis() as u64,
+        );
+        // Unless the test straddles local midnight, a stamp written now is today.
+        let day = local_day_of(&now).unwrap();
+        assert!(day == today_local() || day + 1 == today_local());
+        // An offset stamp is the same instant as its UTC form.
+        assert_eq!(
+            local_day_of("2026-11-24T01:00:00+05:30"),
+            local_day_of("2026-11-23T19:30:00Z")
+        );
+        assert_eq!(local_day_of("2026-11-24"), days_from_iso("2026-11-24"));
     }
 
     #[test]

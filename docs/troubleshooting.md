@@ -109,7 +109,7 @@ The first ingest of 305 files with 480 scanned pages took between 98 and 108 sec
 
 Revit (`.rvt`) and SketchUp (`.skp`) files can't be read at all. Export a PDF, IFC, DWG or images into `inbox/` instead.
 
-A file that failed because it timed out or crashed the worker is tried again on the next `ingest`. Other failures, such as a corrupt or password-protected file, stay failed until the file changes.
+A file that failed because it timed out or crashed the worker is tried again on the next `ingest`. After three such failures it's held, so one stubborn file doesn't slow every run; split or re-export it, and the changed file is tried afresh. Other failures, such as a corrupt or password-protected file, stay failed until the file changes.
 
 ## Lots of "conflict-named file left in place" lines
 
